@@ -50,7 +50,9 @@ Masking is a setting on the Umami server, not in code, so it is part of creating
 - every UUID → `[id]`
 - every numeric path segment → `/[id]`
 
-Pages group by route instead of by record, and record ids stay out of the analytics store. Content slugs (`/convert/[bank]`) are left alone. An app with an id that is neither a UUID nor a number adds a rule for its path segment in lib-ui.
+Pages group by route instead of by record, and record ids stay out of the analytics store. Content slugs (`/convert/[bank]`) are left alone. An app with an id that is neither a UUID nor a number adds a rule for its path segment in lib-ui (statements' 12-character ids: `/accounts/`, `/statements/`, `/rules/`, `/categories/`, `/entities/`).
+
+**Known limitation:** the recorder doesn't call `data-before-send` (Umami 3.2.0, `src/recorder/index.js`), so replay URLs keep record ids. They are opaque ids in our own store; pageview and event URLs are still stripped.
 
 ### 4. Events carry no page content
 
