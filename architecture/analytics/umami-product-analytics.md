@@ -1,6 +1,6 @@
 # Product Analytics With Self-Hosted Umami
 
-Every app sends product analytics to the self-hosted Umami at `umami.finopsbricks.com`, one Umami website per app, through `@fob/lib-ui/umami`. That covers pageviews, sessions, referrers and UTM attribution, clicks, form submits, file downloads, session replays and heatmaps, identified users and server-side events. Replays use strict masking, URLs carry no ids, and identify sends opaque ids only.
+Every app sends product analytics to the self-hosted Umami at `umami.finopsbricks.com`, one Umami website per app, through `@fob/lib-ui/umami`. That covers pageviews, sessions, referrers and UTM attribution, clicks, form submits, file downloads, session replays and heatmaps, identified users and server-side events. Replays mask inputs (`moderate`), URLs carry no ids, and identify sends opaque ids only.
 
 Reference implementation: `finopsbricks/apps/app-template` (`src/app/layout.jsx`, `src/components/navigation/AppSidebar.jsx`); the module is `finopsbricks/lib/lib-ui/src/umami/`.
 
@@ -10,7 +10,7 @@ Reference implementation: `finopsbricks/apps/app-template` (`src/app/layout.jsx`
 |---|---|
 | Pageviews, sessions, referrers, UTM attribution, device and country | Umami tracker (`script.js`), automatic, including client-side route changes |
 | Clicks on buttons and links, form submits, file downloads | `UmamiAnalytics` listens on the document and sends `button_click`, `link_click`, `form_submit`, `file_download` |
-| Session replays and heatmaps | Umami recorder (`recorder.js`); the app's Umami website set to **strict** masking |
+| Session replays and heatmaps | Umami recorder (`recorder.js`); the app's Umami website set to `moderate` masking |
 | Identified users | `UmamiIdentify` with the user id and org id |
 | Server-side events (an upload, an export) | `trackServerEvent()` from `@fob/lib-ui/umami/server`, plus the app's `EventLogs` row |
 | Funnels, journeys, retention, goals | Umami reports, built on the events above |
@@ -36,11 +36,13 @@ import { UmamiAnalytics } from '@fob/lib-ui/umami';
 - the recorder, `recorder.js`, for replays and heatmaps;
 - the click, submit and download listeners.
 
-### 2. Replays: strict masking, set on the Umami website
+### 2. Replays: `moderate` masking, set on the Umami website
 
-The recorder captures the DOM, and behind login that is balances, transactions and names. Umami sets masking per website: `moderate` masks inputs only, `strict` masks all text and inputs. **Every app's website is `strict`.** A replay still shows where people click, scroll, hesitate and give up, which is what replays are for; the numbers on screen are blurred.
+The recorder captures the DOM, and behind login that is balances, transactions and names. Umami sets masking per website: `moderate` masks inputs only, `strict` masks all text and inputs. **Every app's website is `moderate` for now** (Alex, 2026-11-26): with one developer and no customers yet, seeing what a replay shows is worth more than hiding it. Replays then show the page as the user saw it, so treat the Umami replay store as holding the same data as the app.
 
-Masking is a setting on the Umami server, not in code, so it is part of creating the website (Settings → Websites → the website → Replays & Heatmaps → Masking: Strict) and is checked on the first replay of a logged-in page. Only an auth-free site (`finopsbricks.com`) uses `moderate`.
+Masking is a setting on the Umami server, not in code, so it is part of creating the website (Settings → Websites → the website → Replays & Heatmaps → Mask level: moderate, Replays and Heatmaps on).
+
+**Before the first customer**, revisit this: `strict` masks text nodes but not attributes (`title`, `aria-label`), so on statements' transactions table it still showed full descriptions and an account number through `title`. The fix (a block selector or stripping those attributes) is `finopsbricks/ops/devops/docs/wip/umami-replay-masking-hardening.md` (P4).
 
 ### 3. URLs carry no ids
 
@@ -102,7 +104,6 @@ An app with a privacy page lists Umami as "product analytics and masked session 
 ## Anti-Patterns
 
 - An analytics or session-replay SDK other than Umami.
-- A website with `moderate` masking for an app with a login.
 - Email or name in identify, event data or the distinct id.
 - Page text in event data (row labels, balances, names).
 - A hard-coded fallback website id or API key, which sends local and preview traffic to production analytics.
@@ -112,7 +113,8 @@ An app with a privacy page lists Umami as "product analytics and masked session 
 - `grep -ri amplitude src package.json .env.example` finds nothing.
 - On production, the network tab shows `script.js` and `recorder.js` from `umami.finopsbricks.com`, and `/api/send` requests whose `url` reads `/orgs/[id]/...`.
 - A click on a button shows a `button_click` event in the app's Umami dashboard within a minute.
-- The first replay of a logged-in page shows layout and clicks with every number and name blurred.
+- A replay of a logged-in page plays back in the Umami dashboard.
+- A scripted check (Playwright) sets a normal Chrome user agent: Umami answers `HeadlessChrome` with `{"beep":"boop"}` (bot) and starts no session or replay.
 
 ## Related Notes
 
