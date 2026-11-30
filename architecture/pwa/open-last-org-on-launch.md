@@ -2,7 +2,7 @@
 
 A multi-org app whose entry point is the org list (`/orgs`) should open the org you used last when you *open* the app, and still show the list when you *navigate* to `/orgs` from inside it. That saves a tap on every launch for people who only use one org, without taking the list away.
 
-Reference implementation: `internalops/apps/timelog` (`src/middleware.js`, `src/app/orgs/[o_id]/RememberLastOrg.jsx`).
+Reference implementation: `internalops/apps/timelog.internalops.ai` (`src/middleware.js`, `src/app/orgs/[o_id]/RememberLastOrg.jsx`).
 
 ## The Pattern
 
