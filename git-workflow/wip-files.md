@@ -181,7 +181,6 @@ The command references the WIP file and guides step-by-step execution.
 - [Branch Naming](/git-workflow/branch-naming.md) - Branch names may reference WIP tasks
 - [Commit Format](/git-workflow/commit-format.md) - Commit messages for WIP updates
 - [Pull Request Guidelines](/git-workflow/pull-request-guidelines.md) - PRs often close WIP work
-- [Retrospectives](/git-workflow/retrospectives.md) - the "after" counterpart; reflect on the work once the WIP is done
 - [Priority Levels](/git-workflow/priority-levels.md) - P0–P4, the `## Priority:` line every WIP carries
 - [Decision Records](/git-workflow/decision-records.md) - where a WIP's settled decisions graduate to; the WIP links out rather than repeating the rationale
 - [Issue Files](/git-workflow/issue-files.md) - a problem someone noticed; it becomes a WIP only once someone decides to fix it, in the repo where the fix lands

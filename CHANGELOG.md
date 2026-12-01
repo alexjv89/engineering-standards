@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Removed
+- `git-workflow/retrospectives.md`: written the day after its one example (`ops/bookkeeping/docs/retros/2026-07-29-job-model-session.md`) and never used again. Its useful output already has homes: rules go in standards, open threads in the WIP, rulings in decision records. That one retro stays where it is; write the standard again if a second real case turns up
 - `ui/page-header-mobile.md`, `ui/mobile-document-scroll.md`, `ui/ios-viewport-and-safe-areas.md`, `ui/tables-on-mobile.md`, `ui/surface-relative-colour.md` moved to design-standards (`foundations/responsive/*`, `primitives/colour-is-a-distance-from-the-surface`): what the UI looks like and how it behaves is the design system's job. `ui/` keeps the process notes (change scope, visual verification, regression stories, landing page versions); `ui/README.md` links to the moved rules
 
 ### Changed

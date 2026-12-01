@@ -89,7 +89,6 @@ The one sanctioned later addition is `## Review` — it *appends* the outcome, i
 
 - [Knowledge Notes Carry No History](/principles/documentation/structure/knowledge-notes-carry-no-history.md) — why the notes a record governs don't cite it
 - [WIP Files](/git-workflow/wip-files.md) — the exploration a decision record concludes
-- [Retrospectives](/git-workflow/retrospectives.md) — reflects on the work; a decision record fixes a rule
 - [Changelog](/git-workflow/changelog.md) — records *what* changed; a decision record records *why*
 - [Knowledge Base vs. Activity Report](/principles/documentation/structure/knowledge-vs-reports.md) — a decision is knowledge, not status
 - [Actual Patterns Not Aspirational](/principles/documentation/actual-patterns-not-aspirational.md) — record what was decided, not what was hoped
