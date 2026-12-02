@@ -49,7 +49,7 @@ Masking is a setting on the Umami server, not in code, so it is part of creating
 `umamiBeforeSend` rewrites the `url` and `referrer` of every payload:
 
 - `/orgs/<anything>` → `/orgs/[id]`
-- every UUID → `[id]`
+- every UUID → `[id]`, with a Tally GUID's `-<8 hex>` suffix (tally's `/vouchers/<guid>`)
 - every numeric path segment → `/[id]`
 
 Pages group by route instead of by record, and record ids stay out of the analytics store. Content slugs (`/convert/[bank]`) are left alone. An app with an id that is neither a UUID nor a number adds a rule for its path segment in lib-ui (statements' 12-character ids: `/accounts/`, `/statements/`, `/rules/`, `/categories/`, `/entities/`).

@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `ui/page-header-mobile.md`, `ui/mobile-document-scroll.md`, `ui/ios-viewport-and-safe-areas.md`, `ui/tables-on-mobile.md`, `ui/surface-relative-colour.md` moved to design-standards (`foundations/responsive/*`, `primitives/colour-is-a-distance-from-the-surface`): what the UI looks like and how it behaves is the design system's job. `ui/` keeps the process notes (change scope, visual verification, regression stories, landing page versions); `ui/README.md` links to the moved rules
 
 ### Changed
+- `architecture/analytics/umami-product-analytics.md`: URL stripping collapses a Tally GUID (a UUID plus `-<8 hex>`) to one `[id]` (lib-ui v0.12.2), for tally.finopsbricks.com
 - `principles/documentation/structure/emergent-structure.md`, `folder-readme.md`: a folder splits once it holds 8+ notes, and any group of 3+ notes in it gets a subfolder. The note had said a group needs 8+ notes, which contradicted its own example (subfolders of 5 and 6) and how `storybook/` and `principles/documentation/` were split
 - `git-workflow/wip-files.md`: every WIP has a `## Bet: <key | none>` line under its priority, naming the one bet it serves. A WIP that solves issues links them and sets each one to `IN WIP`
 - `git-workflow/wip-files.md`: every WIP has a `## Priority: P<n>: <reason>` line under its status (template, a Priority section, lifecycle steps, review checks)
