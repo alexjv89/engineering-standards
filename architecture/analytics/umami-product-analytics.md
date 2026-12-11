@@ -2,7 +2,7 @@
 
 Every app sends product analytics to the self-hosted Umami at `umami.finopsbricks.com`, one Umami website per app, through `@fob/lib-ui/umami`. That covers pageviews, sessions, referrers and UTM attribution, clicks, form submits, file downloads, session replays and heatmaps, identified users and server-side events. Replays mask inputs (`moderate`), URLs carry no ids, and identify sends opaque ids only.
 
-Reference implementation: `finopsbricks/apps/app-template` (`src/app/layout.jsx`, `src/components/navigation/AppSidebar.jsx`); the module is `finopsbricks/lib/lib-ui/src/umami/`.
+Reference implementation: `finopsbricks/apps/app-template` (`src/app/layout.jsx`, `src/components/navigation/AppSidebar.jsx`); the module is `~/ec2code/alex/lib-ui/src/umami/`.
 
 ## What Is Covered
 
