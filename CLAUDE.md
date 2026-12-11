@@ -37,6 +37,7 @@ These standards are designed for **small teams** with specific preferences:
 ├── ui/                # UI behaviour, mobile layout, UI change discipline (9 atomic notes; start at ui/README.md)
 ├── git-workflow/      # Git & dev workflow (7 atomic notes)
 ├── deployment/        # CI/CD and deployment patterns (7 atomic notes)
+├── assembly-line/     # Lines and factories on Assembly Line (11 atomic notes; start at assembly-line/readme.md)
 ├── examples/          # Complex code examples (referenced by notes)
 ├── templates/         # Templates for consuming projects
 └── README.md          # Human-facing introduction

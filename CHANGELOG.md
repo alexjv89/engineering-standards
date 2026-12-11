@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **Assembly Line** (`assembly-line/`, 11 notes): house rules for designing and building lines on Assembly Line, from a survey of the eight factory repos (actual, alex, alex-mac, chisel, srga, tech, template, vrudhijain). The public method at assemblyline.sh/docs isn't repeated; the notes link it.
+  - `review-a-line-against-the-method.md`: the review checklist: each public method note, what to look for in the code, and the drift each one catches
+  - `line-and-station-codes.md`, `factory-repo-layout.md`, `a-note-per-line.md` (`docs/lines/<LINE>.md`, written from the code, no history)
+  - `code-two-factories-need-is-a-package.md`: never copy code between factory repos; the BK-DI pipeline is in three diverging copies
+  - `checks-are-versioned-data.md` (`defineCheck`, id@version, report-only until `holding_checks`), `credentials-built-at-one-edge.md` (`src/utils/credentials.js`, `env_prefix`)
+  - `model-calls/`: `claude -p` on the host's login through one wrapper is the transport; the flag sets for judging, reading files and acting in a repo; model and budget in station config and on each result; prompts and schemas beside their code
+
 ### Removed
 - `git-workflow/retrospectives.md`: written the day after its one example (`ops/bookkeeping/docs/retros/2026-07-29-job-model-session.md`) and never used again. Its useful output already has homes: rules go in standards, open threads in the WIP, rulings in decision records. That one retro stays where it is; write the standard again if a second real case turns up
 - `ui/page-header-mobile.md`, `ui/mobile-document-scroll.md`, `ui/ios-viewport-and-safe-areas.md`, `ui/tables-on-mobile.md`, `ui/surface-relative-colour.md` moved to design-standards (`foundations/responsive/*`, `primitives/colour-is-a-distance-from-the-surface`): what the UI looks like and how it behaves is the design system's job. `ui/` keeps the process notes (change scope, visual verification, regression stories, landing page versions); `ui/README.md` links to the moved rules

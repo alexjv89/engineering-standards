@@ -10,6 +10,7 @@ This repository contains **47+ atomic notes** organized into focused topics:
 - **Architecture** (20 notes) - Components, state, modules, database patterns
 - **Git Workflow** (19 notes) - Branches, commits, PRs, changelog, decision records, background tasks
 - **CLI** (8 notes) - Command grammar, 2-in-1 lib+CLI structure, output, auth, dispatch
+- **Assembly Line** (11 notes) - Designing and building lines and factories: review checklist, codes, repo layout, line notes, shared code, checks, credentials, model calls
 
 ### For Small Teams
 
@@ -74,6 +75,7 @@ Traditional comprehensive documentation is inefficient for LLM tools. This knowl
 │   ├── priority-levels.md
 │   ├── wip-files.md
 │   └── ... (14 more)
+├── assembly-line/     # Lines and factories on Assembly Line (11 notes; start at assembly-line/readme.md)
 ├── cli/               # Command-line tool standard (8 notes)
 │   ├── command-grammar.md
 │   ├── project-structure.md
