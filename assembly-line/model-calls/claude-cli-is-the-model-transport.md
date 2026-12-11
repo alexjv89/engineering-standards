@@ -21,7 +21,9 @@ goes through its own single wrapper.
 In use: factory-alex (JB2, JR1), factory-alex-mac (DS4), factory-srga (DP1, DP2), factory-tech
 (TD1, TF1). Still on OpenRouter through `@fob/lib-worker-ai`: factory-alex (BK-SR1, EM1, EM2,
 SV2), factory-alex-mac (BL1, VM4, VM5), factory-chisel and factory-vrudhijain (BK-DI1, BK-DI2).
-Each moves to the CLI when it next changes. VM3's audio transcription is the exception.
+Each moves to the CLI when it next changes, on the same model, and its answers on past inputs are
+compared with the old ones before it ships: a move of transport mustn't change a judgment. VM3's
+audio transcription is the exception.
 
 ## Why
 
