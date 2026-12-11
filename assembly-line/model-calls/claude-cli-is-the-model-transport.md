@@ -18,12 +18,12 @@ goes through its own single wrapper.
   whose machine has a valid Claude Code login, and the line note says which.
 - **The flags** are in [Claude CLI Call Flags](/assembly-line/model-calls/claude-cli-call-flags.md).
 
-In use: factory-alex (JB2, JR1), factory-alex-mac (DS4), factory-srga (DP1, DP2), factory-tech
-(TD1, TF1). Still on OpenRouter through `@fob/lib-worker-ai`: factory-alex (BK-SR1, EM1, EM2,
-SV2), factory-alex-mac (BL1, VM4, VM5), factory-chisel and factory-vrudhijain (BK-DI1, BK-DI2).
-Each moves to the CLI when it next changes, on the same model, and its answers on past inputs are
-compared with the old ones before it ships: a move of transport mustn't change a judgment. VM3's
-audio transcription is the exception.
+In use: factory-alex (BK-SR1, EM1, EM2, JB2, JR1, SV2), factory-alex-mac (DS4, VM4), factory-srga
+(DP1, DP2), factory-tech (TD1, TF1). Still on OpenRouter through `@fob/lib-worker-ai`:
+factory-alex-mac (BL1, VM5), factory-chisel and factory-vrudhijain (BK-DI1, BK-DI2). Each moves to
+the CLI when it next changes, on the same model, and its answers on past inputs are compared with
+the old ones before it ships: a move of transport mustn't change a judgment unless Alex decides it
+may. VM3's audio transcription is the exception.
 
 ## Why
 
