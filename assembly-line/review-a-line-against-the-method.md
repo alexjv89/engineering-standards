@@ -9,7 +9,7 @@ what to look for in the code, and the drift the factories show when a rule is sk
 | Rule | Look for | Drift it catches |
 |---|---|---|
 | [One job per station](https://assemblyline.sh/docs/method/one-job-per-station) | Each station's name is one verb and object; judging and acting are different stations | A 700-line station that fetches, checks and writes six artifacts |
-| [Every bin has a reader](https://assemblyline.sh/docs/method/nothing-leaves-silently) | Each output sub-bin is in some station's `conveyor.from`, or the line note names the person who reads it | A `needs_investigation` bin nothing takes from; a verdict written to a file that every document flows past |
+| [Every bin has a reader](https://assemblyline.sh/docs/method/nothing-leaves-silently) | Each output sub-bin is in some station's `conveyor.from`, is a deliberate end of the line (`output/split/`), or the line note names the person who reads it | A `needs_investigation` bin nothing takes from; a verdict written to a file that every document flows past |
 | [Verdicts route](https://assemblyline.sh/docs/method/verdicts) | A checking station returns `{ sub_bin: verdict }`, and only the right verdicts flow on | Documents that "need correction" still filed and posted, because the verdict was a field read later |
 | [Waiting is not failing](https://assemblyline.sh/docs/method/waiting) | A deliberate hold returns `{ wait }` or goes to a sub-bin; the waiting station runs on a cron, never auto-drain | A hold thrown as an error into `failed/`, where nobody looks |
 | [Goal state](https://assemblyline.sh/docs/method/goal-state) | Every write outside reads its natural key just before writing (find before create, a sent-marker that is read, a dedupe id) | A mail resent on redo: `sent.json` written but never read; a sheet row appended twice |
@@ -35,8 +35,8 @@ Rules the public docs leave out:
 
 - **A switch that guards an irreversible action is a top-level config key** (`dry_run`, `send`,
   `propose`), so `--set send=false` reaches it. `--set` doesn't change a nested key.
-- **A test never reads the host's `.factory/`.** It runs the station in a temporary root, as in
-  [Run and test a station](https://assemblyline.sh/docs/guides/test-a-station).
+- **A test never reads the host's `.factory/`**, `factory.json` included: off the host it fails.
+  A test runs the station in a temporary root, and a config check parses a config the test holds.
 - **The failure is reported where its owner looks** as well as in `failed/`: an error field on
   the document, a comment on the issue.
 
