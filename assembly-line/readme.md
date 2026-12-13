@@ -7,7 +7,7 @@ the house rules the public docs don't: how a factory repo is laid out, how a sta
 model, where shared code lives, how checks and credentials are built, and how a line is written
 up.
 
-Every design, change or review starts from the [mental model](/assembly-line/mental-model/how-a-line-fits-together.md)
+Every design, change or review starts from the [mental model](https://assemblyline.sh/docs/mental-model)
 of a good line, then [Review a line against the method](/assembly-line/review-a-line-against-the-method.md).
 
 ## Related Notes

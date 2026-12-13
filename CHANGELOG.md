@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Removed
+- `assembly-line/mental-model/` (12 notes) moved to the public site, https://assemblyline.sh/docs/mental-model (source: assemblyline.sh `content/docs/mental-model/`), its one home. The folder keeps a `readme.md` that points there; `assembly-line/readme.md` and `review-a-line-against-the-method.md` link to the site pages
+
 ### Changed
 - `principles/documentation/voice/simplified-technical-english.md`: write each word in full (no contractions) and use American spelling. `principles/documentation/voice/meaningful-titles.md`: one title form for each kind of page (mental model and method: a statement; guide: the task; reference: the name of the thing). Decision `0001` in `docs/decisions/`
 

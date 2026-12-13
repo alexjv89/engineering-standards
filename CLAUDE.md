@@ -38,7 +38,7 @@ These standards are designed for **small teams** with specific preferences:
 ├── git-workflow/      # Git & dev workflow (7 atomic notes)
 ├── deployment/        # CI/CD and deployment patterns (7 atomic notes)
 ├── assembly-line/     # Lines and factories on Assembly Line (11 atomic notes; start at assembly-line/readme.md)
-│   └── mental-model/  # The mental model of a good line (start at how-a-line-fits-together.md)
+│   └── mental-model/  # A pointer: the mental model is public at assemblyline.sh/docs/mental-model
 │       ├── line/      # What a line is, and its purpose (4 atomic notes)
 │       └── work/      # How work moves, and where its state is (4 atomic notes)
 ├── examples/          # Complex code examples (referenced by notes)
