@@ -6,6 +6,22 @@ what to look for in the code, and the drift the factories show when a rule is sk
 
 ## The Checks
 
+Start with the design, from the method's mental model of a good line. Every row must pass before
+the code rows are worth checking:
+
+| Idea | Look for |
+|---|---|
+| [One shape of workpiece](https://assemblyline.sh/docs/method/one-shape-per-line) | Every station applies to every workpiece that reaches it; no station passes work through untouched |
+| [Happy path](https://assemblyline.sh/docs/method/happy-path) | The line note states the happy path in one sentence, and gives every corner case a place |
+| [Station as an error boundary](https://assemblyline.sh/docs/method/station-controls-error) | Each station has one definition of done that can be measured |
+| [Bin as a checkpoint](https://assemblyline.sh/docs/method/bins-are-checkpoints) | Each bin holds one kind of outcome |
+| [Bin names](https://assemblyline.sh/docs/method/name-bins-for-what-was-done) | Each bin is named after what its station concluded, and stays true if the next station changes |
+| [Loops](https://assemblyline.sh/docs/method/two-kinds-of-loop) | Every loop is named as one kind, and a new workpiece links to the one it came from |
+| [Record and workpiece](https://assemblyline.sh/docs/method/record-and-workpiece) | The record wins when they disagree; drift is reported |
+| [Level by level](https://assemblyline.sh/docs/method/read-level-by-level) | From the map of stations and bins alone, a reader can say what the line does |
+
+Then the code:
+
 | Rule | Look for | Drift it catches |
 |---|---|---|
 | [One job per station](https://assemblyline.sh/docs/method/one-job-per-station) | Each station's name is one verb and object; judging and acting are different stations | A 700-line station that fetches, checks and writes six artifacts |

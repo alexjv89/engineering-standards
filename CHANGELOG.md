@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- `assembly-line/review-a-line-against-the-method.md`: opens with the design checks, one per page of the method's "What makes a good line" (one shape of workpiece, happy path, station as an error boundary, bin as a checkpoint, bin names, loops, record and workpiece, level by level); `assembly-line/readme.md` starts every line job from them
+
 ### Added
 - **Assembly Line** (`assembly-line/`, 11 notes): house rules for designing and building lines on Assembly Line, from a survey of the eight factory repos (actual, alex, alex-mac, chisel, srga, tech, template, vrudhijain). The public method at assemblyline.sh/docs isn't repeated; the notes link it.
   - `review-a-line-against-the-method.md`: the review checklist: each public method note, what to look for in the code, and the drift each one catches
