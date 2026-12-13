@@ -1,6 +1,6 @@
 # The Assembly Line Mental Model, as Notes of Its Own
 
-## Status: NOT STARTED: shape of the notes agreed in principle; first note to be written and reviewed
+## Status: IN PROGRESS (~10%): Phase 1, the example note `assembly-line/mental-model/a-line-is-one-shape-of-workpiece.md` is with Alex for review
 ## Priority: P1: the line engineer designs lines from these ideas, and today they exist only as eight public pages at the wrong grain
 ## Bet: srga
 
@@ -25,14 +25,14 @@ Agreed with Alex:
 - **Implementation details go in separate notes,** linked from the mental-model note and linking back. They change more often than the model (one change driver).
 - **Context decides the folder, grain decides the subfolder.** The notes go under `assembly-line/`, in a subfolder of their own beside the execution notes.
 
-Still to settle in Phase 1, on the first note:
-- the subfolder's name (`assembly-line/mental-model/`?);
-- the sections a note has (perhaps: the conclusion, and why it holds), and what it leaves out;
-- whether the folder's `readme.md` carries the whole picture (how line, station, bin, loop and record fit), or that is a note of its own.
+Proposed in Phase 1, for Alex to confirm on the first note:
+- **Subfolder:** `assembly-line/mental-model/`.
+- **Sections:** the title is the conclusion; the body is the conclusion as consolidated; a timeless `## Why`; `## Related Notes`. No tests, procedures or checklists: those are implementation notes.
+- **The whole picture** (how line, station, bin, loop and record fit together) is a note of its own: the centering note. The folder `readme.md` stays a short orientation (`folder-readme.md`).
 
 ## The Notes: One per Conclusion
 
-From the issue's observations. "Thoughts from the line engineer, to test" in the issue are left out unless Alex confirms them.
+From the issue's observations. The issue's "Thoughts from the line engineer, to test" may stay (Alex): each goes into its mental-model note if it states the model, or into an implementation note if it is a test or a procedure.
 
 | # | Conclusion (as concluded) | From observation |
 |---|---|---|
@@ -60,9 +60,10 @@ Each detail now in the eight public pages that is execution, not model, gets a s
 
 ## Implementation Phases
 
-### Phase 1: Agree the shape on one note ⏳
-- [ ] Settle the subfolder name, a note's sections, and where the whole picture lives
-- [ ] Write note 3 (a line is one shape of workpiece) as the example; Alex reviews it for voice and grain
+### Phase 1: Agree the shape on one note 🔄
+- [x] Propose the subfolder name, a note's sections, and where the whole picture lives
+- [x] Write note 3 (a line is one shape of workpiece) as the example
+- [ ] Alex reviews it for voice and grain, and confirms the shape
 
 ### Phase 2: Write the mental-model notes ⏳
 - [ ] Notes 1–9, and 10–11 if Alex confirms them; the folder `readme.md`
