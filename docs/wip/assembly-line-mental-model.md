@@ -1,6 +1,6 @@
 # The Assembly Line Mental Model, as Notes of Its Own
 
-## Status: IN PROGRESS (~45%): Phases 1–2 written: 12 notes and a readme in `assembly-line/mental-model/`, all checked against the STE note; with Alex for review
+## Status: IN PROGRESS (~80%): Phases 1–4 done: the notes are in `assembly-line/mental-model/` (`line/`, `work/`), the review tests are in the checklist, and the line engineer reads the notes; left: taking down the eight public pages (Phase 5) and the issue (Phase 6)
 ## Priority: P1: the line engineer designs lines from these ideas, and today they exist only as eight public pages at the wrong grain
 ## Bet: srga
 
@@ -67,19 +67,20 @@ Each detail now in the eight public pages that is execution, not model, gets a s
 - [x] The voice is to be STE: `principles/documentation/voice/simplified-technical-english.md` written first
 - [x] Rewrite the example note to STE; Alex: this is the voice
 
-### Phase 2: Write the mental-model notes 🔄
+### Phase 2: Write the mental-model notes ✅
 - [x] Notes 1–11, the centering note `how-a-line-fits-together.md` and the folder `readme.md`; each checked against `simplified-technical-english.md`
-- [ ] Alex reads them; confirms 10 (`three-questions-place-a-corner-case.md`) and 11 (`a-line-can-start-again-from-a-clean-state.md`) belong
+- [x] Alex read them ("these look great"); grouped into `line/` and `work/`
 
-### Phase 3: Implementation notes ⏳
-- [ ] Sort the candidates above: a separate note, part of an existing execution note, or dropped
-- [ ] Links both ways between each mental-model note and its implementation notes
+### Phase 3: Implementation notes ✅
+- [x] Sorted: each candidate is a review test, so it went into the "Look for" column of `assembly-line/review-a-line-against-the-method.md`, beside a link to its mental-model note. No new notes
+- [x] Already in the public method, linked from the checklist: asking, waiting and deciding apart (`method/waiting`); reading before acting and before writing (`method/goal-state`)
+- [x] Dropped: the comparison with `method/cut-lines`; the shape note links that page
 
-### Phase 4: Point the line engineer at the notes ⏳
-- [ ] line-engineer VA `CLAUDE.md` ("Design from the model of a good line") and `docs/reading-map.md` name the new folder instead of the public pages
-- [ ] `assembly-line/review-a-line-against-the-method.md`: the design rows link the new notes; `assembly-line/readme.md`
-- [ ] factory-srga `docs/wip/citara-lines-refactor.md` reads the new notes
-- [ ] `CHANGELOG.md` here and in the VA
+### Phase 4: Point the line engineer at the notes ✅
+- [x] line-engineer VA `CLAUDE.md` ("Design from the mental model, every time") and `docs/reading-map.md` name `assembly-line/mental-model/`
+- [x] `assembly-line/review-a-line-against-the-method.md`: the design rows link the new notes; `assembly-line/readme.md`
+- [x] factory-srga `docs/wip/citara-lines-refactor.md` reads the new notes
+- [x] `CHANGELOG.md` here and in the VA
 
 ### Phase 5: Take down the eight public pages ⏳ (Alex's go-ahead: a public change)
 - [ ] Remove the eight pages from assemblyline.sh `content/docs/method/` and `_meta.json`, the "What makes a good line" group from `method/index.mdx`, and the links added to `cut-lines`, `one-job-per-station` and `bins`

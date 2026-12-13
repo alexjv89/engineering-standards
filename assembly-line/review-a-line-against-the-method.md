@@ -6,19 +6,20 @@ what to look for in the code, and the drift the factories show when a rule is sk
 
 ## The Checks
 
-Start with the design, from the method's mental model of a good line. Every row must pass before
-the code rows are worth checking:
+Start with the design, against the [mental model](/assembly-line/mental-model/how-a-line-fits-together.md).
+Each row must pass before the code rows are worth a check:
 
 | Idea | Look for |
 |---|---|
-| [One shape of workpiece](https://assemblyline.sh/docs/method/one-shape-per-line) | Every station applies to every workpiece that reaches it; no station passes work through untouched |
-| [Happy path](https://assemblyline.sh/docs/method/happy-path) | The line note states the happy path in one sentence, and gives every corner case a place |
-| [Station as an error boundary](https://assemblyline.sh/docs/method/station-controls-error) | Each station has one definition of done that can be measured |
-| [Bin as a checkpoint](https://assemblyline.sh/docs/method/bins-are-checkpoints) | Each bin holds one kind of outcome |
-| [Bin names](https://assemblyline.sh/docs/method/name-bins-for-what-was-done) | Each bin is named after what its station concluded, and stays true if the next station changes |
-| [Loops](https://assemblyline.sh/docs/method/two-kinds-of-loop) | Every loop is named as one kind, and a new workpiece links to the one it came from |
-| [Record and workpiece](https://assemblyline.sh/docs/method/record-and-workpiece) | The record wins when they disagree; drift is reported |
-| [Level by level](https://assemblyline.sh/docs/method/read-level-by-level) | From the map of stations and bins alone, a reader can say what the line does |
+| [One shape of workpiece](/assembly-line/mental-model/line/a-line-is-one-shape-of-workpiece.md) | Every station applies to every workpiece that reaches it. No station passes work through untouched. Where the work applies only to some kinds, the line ends, and a line for each kind starts |
+| [Happy path](/assembly-line/mental-model/line/a-line-is-stated-as-its-happy-path.md) | The line note states the happy path in one sentence. Each corner case has a station, a bin, an end or a loop, placed by the [three questions](/assembly-line/mental-model/line/three-questions-place-a-corner-case.md) |
+| [Station](/assembly-line/mental-model/a-station-is-a-boundary-for-controlling-error.md) | Each station has one definition of done, and the line note says how to measure it |
+| [Bin](/assembly-line/mental-model/work/a-bin-is-the-checkpoint-between-stations.md) | Each bin holds one kind of outcome, and the line note says who reads it |
+| [Bin name](/assembly-line/mental-model/work/a-bin-is-named-after-what-was-done.md) | Each name is the conclusion of its station, in the words of the person who does the work by hand. The name stays true when the stations after it change |
+| [Loops](/assembly-line/mental-model/work/work-loops-in-two-ways.md) | Each loop is one of the two kinds. A new workpiece links to the workpiece that it came from. A loop of the same workpiece has one station that asks, one that waits and one that decides ([waiting](https://assemblyline.sh/docs/method/waiting)) |
+| [Record and workpiece](/assembly-line/mental-model/work/the-record-holds-the-object-the-workpiece-holds-the-work-on-it.md) | Each station reads the record before it acts, and again before it writes ([goal state](https://assemblyline.sh/docs/method/goal-state)). The line reports where a workpiece and its record disagree |
+| [Level by level](/assembly-line/mental-model/a-good-design-reads-level-by-level.md) | From the stations and the bin names alone, a reader can say what the line does. No decision is only in the files of each workpiece |
+| [Clean start](/assembly-line/mental-model/line/a-line-can-start-again-from-a-clean-state.md) | The line note lists what each station writes outside the factory, and if you can undo it |
 
 Then the code:
 
