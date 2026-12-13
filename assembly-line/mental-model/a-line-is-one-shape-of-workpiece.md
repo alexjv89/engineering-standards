@@ -28,6 +28,8 @@ understand it.
 
 ## Related Notes
 
+- [How a Line Fits Together](/assembly-line/mental-model/how-a-line-fits-together.md)
+- [A Line Is Stated as Its Happy Path](/assembly-line/mental-model/a-line-is-stated-as-its-happy-path.md)
 - [Simplified Technical English](/principles/documentation/voice/simplified-technical-english.md)
 - [Review a Line Against the Method](/assembly-line/review-a-line-against-the-method.md)
 - [Cutting work into lines](https://assemblyline.sh/docs/method/cut-lines)

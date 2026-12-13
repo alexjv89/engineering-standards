@@ -1,6 +1,6 @@
 # The Assembly Line Mental Model, as Notes of Its Own
 
-## Status: IN PROGRESS (~10%): Phase 1: folder and grain agreed; the example note to be rewritten to the new STE voice note
+## Status: IN PROGRESS (~45%): Phases 1–2 written: 12 notes and a readme in `assembly-line/mental-model/`, all checked against the STE note; with Alex for review
 ## Priority: P1: the line engineer designs lines from these ideas, and today they exist only as eight public pages at the wrong grain
 ## Bet: srga
 
@@ -60,16 +60,16 @@ Each detail now in the eight public pages that is execution, not model, gets a s
 
 ## Implementation Phases
 
-### Phase 1: Agree the shape on one note 🔄
+### Phase 1: Agree the shape on one note ✅
 - [x] Propose the subfolder name, a note's sections, and where the whole picture lives
 - [x] Write note 3 (a line is one shape of workpiece) as the example
 - [x] Alex: the folder and the grain are right
 - [x] The voice is to be STE: `principles/documentation/voice/simplified-technical-english.md` written first
-- [ ] Rewrite the example note to STE (two terms for one concept, three sentences over 25 words, four passives, a phrasal verb, "would"); Alex reviews it
+- [x] Rewrite the example note to STE; Alex: this is the voice
 
-### Phase 2: Write the mental-model notes ⏳
-- [ ] Notes 1–9, and 10–11 if Alex confirms them; the folder `readme.md`
-- [ ] Each read by Alex; nothing at the execution grain left in them
+### Phase 2: Write the mental-model notes 🔄
+- [x] Notes 1–11, the centering note `how-a-line-fits-together.md` and the folder `readme.md`; each checked against `simplified-technical-english.md`
+- [ ] Alex reads them; confirms 10 (`three-questions-place-a-corner-case.md`) and 11 (`a-line-can-start-again-from-a-clean-state.md`) belong
 
 ### Phase 3: Implementation notes ⏳
 - [ ] Sort the candidates above: a separate note, part of an existing execution note, or dropped
