@@ -31,6 +31,6 @@ The same workpiece needs something that decides when it goes through again.
 
 ## Related Notes
 
-- [The Record Holds the Object, the Workpiece Holds the Work on It](/assembly-line/mental-model/the-record-holds-the-object-the-workpiece-holds-the-work-on-it.md)
-- [Three Questions Place a Corner Case](/assembly-line/mental-model/three-questions-place-a-corner-case.md)
+- [The Record Holds the Object, the Workpiece Holds the Work on It](/assembly-line/mental-model/work/the-record-holds-the-object-the-workpiece-holds-the-work-on-it.md)
+- [Three Questions Place a Corner Case](/assembly-line/mental-model/line/three-questions-place-a-corner-case.md)
 - [Splitting work](https://assemblyline.sh/docs/method/splitting-work)

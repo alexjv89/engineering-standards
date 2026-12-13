@@ -22,6 +22,6 @@ do again.
 
 ## Related Notes
 
-- [Work Loops in Two Ways](/assembly-line/mental-model/work-loops-in-two-ways.md)
+- [Work Loops in Two Ways](/assembly-line/mental-model/work/work-loops-in-two-ways.md)
 - [How a Line Fits Together](/assembly-line/mental-model/how-a-line-fits-together.md)
 - [Act towards a goal state](https://assemblyline.sh/docs/method/goal-state)

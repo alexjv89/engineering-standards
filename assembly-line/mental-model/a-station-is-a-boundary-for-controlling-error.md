@@ -23,6 +23,6 @@ better without the others.
 
 ## Related Notes
 
-- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/a-line-is-one-shape-of-workpiece.md)
-- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/a-bin-is-the-checkpoint-between-stations.md)
+- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/line/a-line-is-one-shape-of-workpiece.md)
+- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/work/a-bin-is-the-checkpoint-between-stations.md)
 - [One job per station](https://assemblyline.sh/docs/method/one-job-per-station)

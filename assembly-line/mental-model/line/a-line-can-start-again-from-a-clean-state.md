@@ -15,6 +15,6 @@ better. Without that choice, old work from earlier versions stays mixed with new
 
 ## Related Notes
 
-- [The Record Holds the Object, the Workpiece Holds the Work on It](/assembly-line/mental-model/the-record-holds-the-object-the-workpiece-holds-the-work-on-it.md)
+- [The Record Holds the Object, the Workpiece Holds the Work on It](/assembly-line/mental-model/work/the-record-holds-the-object-the-workpiece-holds-the-work-on-it.md)
 - [How a Line Fits Together](/assembly-line/mental-model/how-a-line-fits-together.md)
 - [Fix the line, not the output](https://assemblyline.sh/docs/method/fix-the-line)

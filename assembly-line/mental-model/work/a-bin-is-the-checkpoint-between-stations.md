@@ -21,7 +21,7 @@ one kind of error, and its output bin is where you measure that error.
 
 ## Related Notes
 
-- [A Bin Is Named After What Was Done](/assembly-line/mental-model/a-bin-is-named-after-what-was-done.md)
+- [A Bin Is Named After What Was Done](/assembly-line/mental-model/work/a-bin-is-named-after-what-was-done.md)
 - [A Station Is a Boundary for Controlling Error](/assembly-line/mental-model/a-station-is-a-boundary-for-controlling-error.md)
 - [A Good Design Reads Level by Level](/assembly-line/mental-model/a-good-design-reads-level-by-level.md)
 - [Bins](https://assemblyline.sh/docs/method/bins)

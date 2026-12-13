@@ -17,6 +17,6 @@ The next station can always start from what the station did.
 
 ## Related Notes
 
-- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/a-bin-is-the-checkpoint-between-stations.md)
+- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/work/a-bin-is-the-checkpoint-between-stations.md)
 - [A Good Design Reads Level by Level](/assembly-line/mental-model/a-good-design-reads-level-by-level.md)
 - [Three verdicts](https://assemblyline.sh/docs/method/verdicts)

@@ -22,6 +22,6 @@ into a bin that means something else, and nobody can act on that bin.
 
 ## Related Notes
 
-- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/a-line-is-one-shape-of-workpiece.md)
-- [Three Questions Place a Corner Case](/assembly-line/mental-model/three-questions-place-a-corner-case.md)
+- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/line/a-line-is-one-shape-of-workpiece.md)
+- [Three Questions Place a Corner Case](/assembly-line/mental-model/line/three-questions-place-a-corner-case.md)
 - [How a Line Fits Together](/assembly-line/mental-model/how-a-line-fits-together.md)

@@ -26,5 +26,5 @@ and the details at the same time.
 ## Related Notes
 
 - [How a Line Fits Together](/assembly-line/mental-model/how-a-line-fits-together.md)
-- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/a-bin-is-the-checkpoint-between-stations.md)
-- [A Line Is Stated as Its Happy Path](/assembly-line/mental-model/a-line-is-stated-as-its-happy-path.md)
+- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/work/a-bin-is-the-checkpoint-between-stations.md)
+- [A Line Is Stated as Its Happy Path](/assembly-line/mental-model/line/a-line-is-stated-as-its-happy-path.md)

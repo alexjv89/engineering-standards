@@ -28,7 +28,7 @@ the logic, so the line reads from its stations and bins alone.
 ## Related Notes
 
 - [The Mental Model Comes Before the Rules](/assembly-line/mental-model/the-mental-model-comes-before-the-rules.md)
-- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/a-line-is-one-shape-of-workpiece.md)
+- [A Line Is One Shape of Workpiece](/assembly-line/mental-model/line/a-line-is-one-shape-of-workpiece.md)
 - [A Station Is a Boundary for Controlling Error](/assembly-line/mental-model/a-station-is-a-boundary-for-controlling-error.md)
-- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/a-bin-is-the-checkpoint-between-stations.md)
+- [A Bin Is the Checkpoint Between Stations](/assembly-line/mental-model/work/a-bin-is-the-checkpoint-between-stations.md)
 - [A Good Design Reads Level by Level](/assembly-line/mental-model/a-good-design-reads-level-by-level.md)
