@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **Simplified Technical English**: `principles/documentation/voice/simplified-technical-english.md`. Every note follows the core rules of ASD-STE100: one word one meaning, sentences of 20 words (procedures) or 25 (descriptions), active voice, simple tenses, no phrasal verbs, no words left out, procedures as imperative steps, "must"/"should"/"may" for requirement strength. Not its 900-word dictionary. `simple-sharp-voice.md` and `brevity.md` link it
+
 ### Changed
 - `assembly-line/review-a-line-against-the-method.md`: opens with the design checks, one per page of the method's "What makes a good line" (one shape of workpiece, happy path, station as an error boundary, bin as a checkpoint, bin names, loops, record and workpiece, level by level); `assembly-line/readme.md` starts every line job from them
 

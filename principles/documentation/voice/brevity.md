@@ -69,6 +69,7 @@ Bullets, whitespace, code blocks = visual pattern recognition = fast scanning.
 - Section headings (navigational anchors)
 
 ## Related Notes
+- [Simplified Technical English](/principles/documentation/voice/simplified-technical-english.md) - Short, but no words left out of a sentence
 - [Single Idea Per Note](/principles/documentation/structure/single-idea-per-note.md)
 - [Meaningful Titles](/principles/documentation/voice/meaningful-titles.md)
 - [Document Density](/principles/documentation/llm/document-density.md) - What to include/exclude for LLMs

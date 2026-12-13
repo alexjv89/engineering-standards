@@ -57,6 +57,7 @@ It also compounds: when every doc, issue, and message shares one voice, the body
 - **Meta/explanatory docs are the exception.** A note whose *job* is to explain a system (a principle write-up, an onboarding overview) can carry more connective prose. The "no meta-commentary" rule targets reference and content notes, where explanation-of-the-doc is pure overhead.
 
 ## Related Notes
+- [Simplified Technical English](/principles/documentation/voice/simplified-technical-english.md) - The rules for each word and sentence
 - [Brevity](/principles/documentation/voice/brevity.md) - Cut filler words, keep structure
 - [Single Idea Per Note](/principles/documentation/structure/single-idea-per-note.md) - One concept per note
 - [Meaningful Titles](/principles/documentation/voice/meaningful-titles.md) - Titles that state the idea
