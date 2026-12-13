@@ -35,6 +35,18 @@ facet-code-description.md
 
 This pattern only applies when the note is anchored to one coded identifier. Most notes — design decisions, process writeups, comparisons — have no code to append; don't force a `facet-` prefix onto them just for consistency.
 
+## Title Form by Kind of Page
+
+The title of a page in a body of documents takes one form for each kind of page:
+
+| Kind | Title form | Example |
+|---|---|---|
+| Mental model, method | A statement of the idea | "A bin is named after what was done", "Stations pull work" |
+| Guide | The task, as an instruction | "Write a station", "Debug a run" |
+| Reference | The name of the thing | "al-orc", "Station context" |
+
+A topic alone ("Bins") does not tell the reader what a mental-model or method page says.
+
 ## Good Examples
 
 ✅ `testing/aaa-pattern.md` - Arrange-Act-Assert test structure
@@ -67,6 +79,7 @@ Can't determine relevance without reading content.
 **Can someone find this by searching the title?** → Add keywords if no
 **Does the title describe the content accurately?** → Rename if no
 **Is it specific enough to determine relevance?** → Be more specific if no
+**Does the title take the form for its kind of page?** → Change it to that form if no
 
 ## Related Notes
 - [Single Idea Per Note](/principles/documentation/structure/single-idea-per-note.md)

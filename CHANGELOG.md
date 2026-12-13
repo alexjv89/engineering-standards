@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- `principles/documentation/voice/simplified-technical-english.md`: write each word in full (no contractions) and use American spelling. `principles/documentation/voice/meaningful-titles.md`: one title form for each kind of page (mental model and method: a statement; guide: the task; reference: the name of the thing). Decision `0001` in `docs/decisions/`
+
+### Changed
 - `assembly-line/review-a-line-against-the-method.md`: the design rows link the mental-model notes (`assembly-line/mental-model/`), not the public method pages, and hold the review tests: the shape test, the bin-name test, the map test, the clean-start list. `assembly-line/readme.md` starts every line job from the mental model
 
 ### Added

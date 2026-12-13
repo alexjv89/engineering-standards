@@ -16,6 +16,8 @@ reader. We use its rules and not its dictionary.
 - **Use the plainest exact word.** "Use", not "utilize". "Start", not "commence".
 - **No phrasal verbs.** Write "start", not "set up". Write "do", not "carry out". Write "take",
   not "pick up".
+- **Write each word in full.** Write "do not", not "don't". Write "it is", not "it's".
+- **Use American spelling.** Write "organization", "summarize", "behavior", "judgment".
 
 **Sentences**
 
@@ -59,6 +61,7 @@ When one concept has one word, a search finds every note about it.
 - Find each passive phrase ("is ... -ed", "can be ... -ed"). Change it to active, or keep it only
   in a description where the actor does not matter.
 - Find each phrasal verb, "would" and "-ing" form. Change it.
+- Find each contraction (`n't`, `'s`, `'ll`, `'re`) and each British spelling (`-ise`, `-our`). Change it.
 
 ## Related Notes
 
