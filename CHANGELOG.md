@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- `principles/documentation/structure/each-kind-of-document-answers-one-question.md`: the six kinds of document (overview, mental model, method, guide, reference, part index), each with its question, level, title form and speed of change; links up, across and down; which kinds end with `## Related`. `principles/documentation/structure/the-technical-writer-presents-the-content.md`: when a role writes with the technical writer, and that the technical writer never changes the content and raises an incoherence as an issue. Decision `0002`
+
+### Changed
+- `principles/documentation/voice/simplified-technical-english.md`: "would" only for a dry run or a case that does not happen. Decision `0002`
+
 ### Removed
 - `assembly-line/mental-model/` (12 notes) moved to the public site, https://assemblyline.sh/docs/mental-model (source: assemblyline.sh `content/docs/mental-model/`), its one home. The folder keeps a `readme.md` that points there; `assembly-line/readme.md` and `review-a-line-against-the-method.md` link to the site pages
 

@@ -24,8 +24,9 @@ reader. We use its rules and not its dictionary.
 - **Procedures: 20 words or fewer per sentence. Descriptions: 25 words or fewer.**
 - **Active voice.** Write "the station reads the record", not "the record is read". Use the
   passive only in a description, and only when the actor does not matter.
-- **Simple tenses:** present, simple past, simple future. Do not write "would", "could have"
-  or "is going to".
+- **Simple tenses:** present, simple past, simple future. Do not write "could have" or "is going
+  to". Write "would" only for a dry run or a case that does not happen: "the dry run shows what it
+  would send"; "a working station's `input/` would lie".
 - **Avoid -ing forms.** Write "when the station ends", not "on ending".
 - **Do not leave out words to make a sentence shorter.** Keep the articles and "that". In prose,
   write full sentences. Fragments are for bullets and tables only.
@@ -60,7 +61,7 @@ When one concept has one word, a search finds every note about it.
 - Is each sentence 25 words or fewer, and each procedure step 20 words or fewer?
 - Find each passive phrase ("is ... -ed", "can be ... -ed"). Change it to active, or keep it only
   in a description where the actor does not matter.
-- Find each phrasal verb, "would" and "-ing" form. Change it.
+- Find each phrasal verb and "-ing" form. Change it. Find each "would": keep it only for a dry run or a case that does not happen.
 - Find each contraction (`n't`, `'s`, `'ll`, `'re`) and each British spelling (`-ise`, `-our`). Change it.
 
 ## Related Notes
