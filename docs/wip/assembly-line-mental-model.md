@@ -1,6 +1,6 @@
 # The Assembly Line Mental Model, as Notes of Its Own
 
-## Status: IN PROGRESS (~10%): Phase 1, the example note `assembly-line/mental-model/a-line-is-one-shape-of-workpiece.md` is with Alex for review
+## Status: IN PROGRESS (~10%): Phase 1: folder and grain agreed; the example note to be rewritten to the new STE voice note
 ## Priority: P1: the line engineer designs lines from these ideas, and today they exist only as eight public pages at the wrong grain
 ## Bet: srga
 
@@ -63,7 +63,9 @@ Each detail now in the eight public pages that is execution, not model, gets a s
 ### Phase 1: Agree the shape on one note 🔄
 - [x] Propose the subfolder name, a note's sections, and where the whole picture lives
 - [x] Write note 3 (a line is one shape of workpiece) as the example
-- [ ] Alex reviews it for voice and grain, and confirms the shape
+- [x] Alex: the folder and the grain are right
+- [x] The voice is to be STE: `principles/documentation/voice/simplified-technical-english.md` written first
+- [ ] Rewrite the example note to STE (two terms for one concept, three sentences over 25 words, four passives, a phrasal verb, "would"); Alex reviews it
 
 ### Phase 2: Write the mental-model notes ⏳
 - [ ] Notes 1–9, and 10–11 if Alex confirms them; the folder `readme.md`
