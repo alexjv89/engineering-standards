@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- `assembly-line/review-a-line-against-the-method.md`: the Loops row no longer asks for a third station that decides; the waiting station can decide, as in `method/waiting` (INW files approved and rejected)
+
 ### Added
 - `assembly-line/retaking-work-is-done-by-hand.md`: a line takes work in again (a rerun, a reset document) because the line engineer clears its bins and the line head's registry by hand; the line isn't built to retake work by itself.
 - `principles/documentation/structure/each-kind-of-document-answers-one-question.md`: the six kinds of document (overview, mental model, method, guide, reference, part index), each with its question, level, title form and speed of change; links up, across and down; which kinds end with `## Related`. `principles/documentation/structure/the-technical-writer-presents-the-content.md`: when a role writes with the technical writer, and that the technical writer never changes the content and raises an incoherence as an issue. Decision `0002`
