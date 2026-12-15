@@ -1,6 +1,6 @@
 # Issue: The Storybook test-runner note shows the fixed desktop viewport that ui/regression-stories.md forbids
 
-## Status: OPEN
+## Status: RESOLVED (2026-12-15): `storybook/testing/test-runner-hooks.md` is deleted, and `ui/regression-stories.md` and `storybook/` describe Storybook 11 with addon-vitest, which sizes the page from each story's viewport (no test runner). Checked against app-template. gst-india still has the fixed-size `test-runner.js`; it goes with its Storybook 11 upgrade (sor-engineer guide)
 ## Priority: P4: new apps copy the wrong example; one app (gst-india) already has
 ## Bet: none
 ## App: engineering-standards (`storybook/testing/`)
