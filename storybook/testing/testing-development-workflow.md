@@ -218,5 +218,6 @@ npx vitest run --project=storybook Component --browser.headless=false
 ## Related Notes
 
 - [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md) - Filter syntax
+- [Vitest Story Test Configuration](/storybook/testing/vitest-config.md) - The `storybook` project
 - [Storybook Setup Guide](/storybook/setup-storybook.md) - The `storybook:test` script and its configuration
 - [Coverage Reports](/storybook/testing/coverage-reports.md) - Understanding coverage output

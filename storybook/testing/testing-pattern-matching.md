@@ -212,4 +212,5 @@ npm run storybook:test -- devices/_components/SideFilter
 ## Related Notes
 
 - [Testing Development Workflow](/storybook/testing/testing-development-workflow.md) - Daily testing and debugging patterns
+- [Vitest Story Test Configuration](/storybook/testing/vitest-config.md) - The `storybook` project
 - [Storybook Setup Guide](/storybook/setup-storybook.md) - The `storybook:test` script and its configuration

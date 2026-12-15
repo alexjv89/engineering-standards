@@ -82,6 +82,8 @@ The file must be `.jsx`. Vite does not parse JSX in a `.js` file.
 
 Unit tests stay on Jest.
 
+**Reference**: [Vitest Story Test Configuration](/storybook/testing/vitest-config.md)
+
 ---
 
 ### ✅ 4. Manager Configuration (`.storybook/manager.js`)
@@ -387,6 +389,7 @@ Use this for rapid auditing of existing Storybook setups:
 ## Reference Documentation
 
 ### Configuration
+- [Vitest Story Test Configuration](/storybook/testing/vitest-config.md)
 - [Custom Description Banner](/storybook/documentation/custom-description-banner.md)
 - [Regression Stories](/ui/regression-stories.md)
 
