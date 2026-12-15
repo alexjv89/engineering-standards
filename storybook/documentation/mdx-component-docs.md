@@ -45,7 +45,7 @@ src/components/
 ## Basic MDX Structure
 
 ```mdx
-import { Meta, Canvas, Story } from '@storybook/blocks';
+import { Meta, Canvas, Story } from '@storybook/addon-docs/blocks';
 import * as DatePickerStories from './DatePicker.stories';
 
 <Meta of={DatePickerStories} />
@@ -186,7 +186,7 @@ import { Alert } from '@mui/joy';
 Create new component documentation using this template:
 
 ```mdx
-import { Meta, Canvas } from '@storybook/blocks';
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
 import * as ComponentStories from './Component.stories';
 
 <Meta of={ComponentStories} />
@@ -315,19 +315,12 @@ The `onSelect` prop has been renamed to `on_change`:
 
 ## Storybook Configuration
 
-Ensure `.storybook/main.js` includes MDX support:
+Ensure `.storybook/main.mjs` includes MDX support:
 
-```javascript
-module.exports = {
-  stories: [
-    '../src/**/*.mdx',
-    '../src/**/*.stories.@(js|jsx)',
-  ],
-  addons: [
-    '@storybook/addon-essentials',
-  ],
-};
-```
+- The `stories` pattern includes `'../src/**/*.mdx'`.
+- The `addons` list includes `'@storybook/addon-docs'`. The doc blocks (`Meta`, `Canvas`, `Story`) come from `@storybook/addon-docs/blocks`.
+
+Reference: [.storybook/main.mjs](https://github.com/finopsbricks/app-template/blob/main/.storybook/main.mjs) in the app template.
 
 ## Documentation Hierarchy
 

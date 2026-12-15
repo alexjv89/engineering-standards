@@ -1,29 +1,29 @@
 # Testing Pattern Matching
 
-Pattern matching syntax for running tests on specific stories or components.
+Filters that run the tests of some story files, or of some stories, and not the full suite.
 
-## Why Use Patterns?
+## Why Use Filters?
 
 **Benefits**:
 - Test specific components during development
-- 10x faster than running full suite
-- Focus on what you're actively working on
+- Focus on the files that you change
+- Run one story when it fails
 
-**Performance**:
-- Full suite: ~60 seconds (100 stories)
-- Single component: ~5 seconds (5 stories)
+## Two Kinds of Filter
 
-## Basic Syntax
+| Filter | Matches | How it matches |
+|--------|---------|----------------|
+| A file filter (a positional argument) | The path of a story file | A substring of the path. Case does not matter. Not a regex. |
+| `-t <pattern>` | The name of a story | A regex. Case matters. |
 
-Patterns are passed as positional arguments after `--`:
+Give the filters after `--` to the npm script, or directly to Vitest:
 
 ```bash
-npm run storybook:test -- <pattern>
+npm run storybook:test -- <file filter>
+npx vitest run --project=storybook <file filter> -t '<story name pattern>'
 ```
 
-The pattern is passed to Jest as a regex for matching test file paths.
-
-## Basic Pattern Examples
+## File Filters
 
 ### Test by Component Name
 
@@ -31,10 +31,10 @@ The pattern is passed to Jest as a regex for matching test file paths.
 npm run storybook:test -- Button
 ```
 
-Tests all files matching "Button":
-- `Button.stories.js`
-- `ButtonGroup.stories.js`
-- `SubmitButton.stories.js`
+Tests all files whose path contains "Button":
+- `Button.stories.jsx`
+- `ButtonGroup.stories.jsx`
+- `SubmitButton.stories.jsx`
 
 ### Test Specific File
 
@@ -42,7 +42,7 @@ Tests all files matching "Button":
 npm run storybook:test -- FileDropzone.stories
 ```
 
-Tests only `FileDropzone.stories.js` (all stories in that file).
+Tests only `FileDropzone.stories.jsx` (all stories in that file).
 
 ### Test by Directory
 
@@ -55,89 +55,58 @@ Tests all story files in `components/forms/` directory.
 ### Test Multiple Components
 
 ```bash
-npm run storybook:test -- 'Button|Dialog|Modal'
+npm run storybook:test -- Button Dialog Modal
 ```
 
-Uses regex `|` (OR) to test multiple components.
+Give one filter for each component, separated by spaces. A file that matches one of the filters runs.
 
-## Escaping Special Characters
+Do not use a regex such as `'Button|Dialog'`. A file filter is a substring, so `|` matches only a path that contains `|`.
 
-### Square Brackets (Next.js Dynamic Routes)
+### Next.js Dynamic Routes
 
-Square brackets in paths must be escaped because they are regex character classes.
-
-**Without escaping** (fails):
-```bash
-# [t_id] interpreted as character class matching t, _, i, or d
-npm run storybook:test -- 'src/app/[t_id]/[p_id]/devices'
-# Result: 0 matches
-```
-
-**With escaping** (works):
-```bash
-npm run storybook:test -- 'src/app/\[t_id\]/\[p_id\]/devices'
-# Result: matches all device stories
-```
-
-**Full path example**:
-```bash
-npm run storybook:test -- 'src/app/\[t_id\]/\[p_id\]/devices/_components/SideFilter'
-```
-
-### Other Special Characters
-
-Characters with regex meaning need escaping:
-
-| Character | Meaning | Escape |
-|-----------|---------|--------|
-| `[` `]` | Character class | `\[` `\]` |
-| `.` | Any character | `\.` |
-| `*` | Zero or more | `\*` |
-| `+` | One or more | `\+` |
-| `?` | Optional | `\?` |
-| `(` `)` | Group | `\(` `\)` |
-| `^` | Start anchor | `\^` |
-| `$` | End anchor | `\$` |
-
-## Regex Patterns
-
-Full regex syntax supported:
-
-### Starts With
+Square brackets have no special meaning in a file filter. Do not escape them:
 
 ```bash
-# All components starting with "Export"
-npm run storybook:test -- '^Export'
+npm run storybook:test -- 'src/app/orgs/[o_id]/settings'
 ```
 
-Matches: `ExportDialog`, `ExportButton`, etc.
+Put the filter in quotes, so that the shell does not expand the brackets.
 
-### Ends With
+### Case Sensitivity
+
+A file filter ignores case:
 
 ```bash
-# All Dialog components
-npm run storybook:test -- 'Dialog$'
+# Both match ListTags.stories.jsx
+npm run storybook:test -- listtags
+npm run storybook:test -- ListTags
 ```
 
-Matches: `ConfirmDialog`, `AlertDialog`, etc.
+**Tip**: Use exact component name case for clarity.
 
-### Multiple Exact Matches
+## Story Name Filters
+
+`-t` runs only the stories whose name matches a regex. The other stories show as skipped.
 
 ```bash
-npm run storybook:test -- '(Button|Card|Table)'
+# The stories in ListTags.stories.jsx whose name contains "Phone"
+npx vitest run --project=storybook ListTags -t 'Phone'
+
+# The stories whose name contains "Phone" or "Usage"
+npx vitest run --project=storybook ListTags -t 'Phone|Usage'
 ```
 
-Matches only: `Button`, `Card`, `Table`
-
-### Path Matching
+The name is the display name of the story, not its export name. The export `OnAPhone` has the name "On A Phone":
 
 ```bash
-# Only stories in ui directory
-npm run storybook:test -- 'ui/'
+# Runs OnAPhone
+npx vitest run --project=storybook ListTags -t 'On A Phone'
 
-# Only stories in components/forms
-npm run storybook:test -- 'components/forms/'
+# Runs nothing: no story has the name "OnAPhone"
+npx vitest run --project=storybook ListTags -t 'OnAPhone'
 ```
+
+`-t` is case-sensitive: `-t 'phone'` does not match "On A Phone".
 
 ## Filtering Strategies
 
@@ -145,23 +114,13 @@ npm run storybook:test -- 'components/forms/'
 
 ```bash
 # Authentication components
-npm run storybook:test -- 'src/components/auth'
+npm run storybook:test -- src/components/auth
 
 # Navigation components
-npm run storybook:test -- 'src/components/nav'
+npm run storybook:test -- src/components/nav
 
 # Form components
-npm run storybook:test -- 'src/components/forms'
-```
-
-### By Complexity
-
-```bash
-# Simple presentational components
-npm run storybook:test -- 'src/components/ui'
-
-# Complex container components
-npm run storybook:test -- 'src/components/containers'
+npm run storybook:test -- src/components/forms
 ```
 
 ### Recent Changes
@@ -171,29 +130,16 @@ npm run storybook:test -- 'src/components/containers'
 git diff --name-only main | grep stories
 
 # Test those specific files
-npm run storybook:test -- 'FileDropzone|ExportDialog'
+npm run storybook:test -- FileDropzone ExportDialog
 ```
 
 **Automated**:
 ```bash
-# Get changed story files and test them
-changed_files=$(git diff --name-only main | grep stories | sed 's/.stories.js//' | xargs basename -a | paste -sd "|" -)
-npm run storybook:test -- "$changed_files"
+# Test the story files that changed since main
+npm run storybook:test -- $(git diff --name-only main | grep '\.stories\.')
 ```
 
-## Case Sensitivity
-
-Patterns are **case-insensitive** by default (Jest adds `/i` flag):
-
-```bash
-# Both match Button.stories.js
-npm run storybook:test -- button
-npm run storybook:test -- Button
-```
-
-**Tip**: Use exact component name case for clarity.
-
-## Common Patterns
+## Common Filters
 
 ### One Component
 
@@ -204,108 +150,55 @@ npm run storybook:test -- ComponentName
 ### All Forms
 
 ```bash
-npm run storybook:test -- 'forms/'
+npm run storybook:test -- forms/
 ```
 
 ### All Dialogs and Modals
 
 ```bash
-npm run storybook:test -- 'Dialog|Modal'
+npm run storybook:test -- Dialog Modal
 ```
 
-### All UI Components
+### One Story
 
 ```bash
-npm run storybook:test -- 'ui/'
+npx vitest run --project=storybook ComponentName -t 'Story Display Name'
 ```
-
-### Next.js Dynamic Route Components
-
-```bash
-# Specific component in dynamic route
-npm run storybook:test -- 'src/app/\[t_id\]/\[p_id\]/devices/_components/DeviceCard'
-
-# All components in a dynamic route folder
-npm run storybook:test -- '\[t_id\]/\[p_id\]/devices'
-```
-
-## Limitations
-
-### Cannot Test Single Story
-
-Test-runner operates at the **file level** only.
-
-To test a single story within a file:
-
-**Option 1**: Use Storybook dev UI
-```bash
-npm run storybook:dev
-# Navigate to specific story in browser
-```
-
-**Option 2**: Temporarily rename other files
-```bash
-mv Button.stories.js Button.ignore.stories.js
-npm run storybook:test
-mv Button.ignore.stories.js Button.stories.js
-```
-
-**Option 3**: Comment out other stories (not recommended)
-
-### No Metadata Filtering
-
-Not supported:
-- Testing by tag/label
-- Testing by category
-- Testing by story metadata
-
-**Workaround**: Use consistent naming conventions.
-
-## Combining with Other Options
-
-### Pattern + Watch Mode
-
-```bash
-npm run storybook:test -- Button --watch
-```
-
-Re-runs tests when Button.stories.js changes.
-
-### Pattern + Verbose
-
-```bash
-npm run storybook:test -- Dialog --verbose
-```
-
-Shows detailed output for Dialog stories only.
 
 ## Troubleshooting
 
-### Pattern Returns 0 Matches
+### Filter Returns 0 Matches
 
-1. **Check for unescaped special characters**:
+Vitest shows "No test files found, exiting with code 1" and the filter.
+
+1. **Check for a regex in the file filter**:
    ```bash
-   # Wrong
-   npm run storybook:test -- 'src/app/[t_id]'
+   # Wrong: a file filter is not a regex
+   npm run storybook:test -- 'List(Tags|APIKeys)'
 
    # Right
-   npm run storybook:test -- 'src/app/\[t_id\]'
+   npm run storybook:test -- ListTags ListAPIKeys
    ```
 
 2. **Check path exists**:
    ```bash
-   find src -name "*.stories.*" | grep -i "yourpattern"
+   find src -name "*.stories.*" | grep -i "yourfilter"
    ```
 
-3. **Try simpler pattern first**:
+3. **Try simpler filter first**:
    ```bash
    # Start broad, then narrow down
    npm run storybook:test -- ComponentName
-   npm run storybook:test -- 'folder/ComponentName'
-   npm run storybook:test -- 'full/path/ComponentName'
+   npm run storybook:test -- folder/ComponentName
+   npm run storybook:test -- full/path/ComponentName
    ```
 
-### Pattern Matches Too Many Files
+### `-t` Skips Every Story
+
+1. Use the display name of the story, with spaces ("On A Phone"), not the export name.
+2. Check the case. `-t` is case-sensitive.
+
+### Filter Matches Too Many Files
 
 Use more specific path:
 ```bash
@@ -313,10 +206,10 @@ Use more specific path:
 npm run storybook:test -- SideFilter
 
 # Specific - matches only devices SideFilter
-npm run storybook:test -- 'devices/_components/SideFilter'
+npm run storybook:test -- devices/_components/SideFilter
 ```
 
 ## Related Notes
 
 - [Testing Development Workflow](/storybook/testing/testing-development-workflow.md) - Daily testing and debugging patterns
-- [Test Runner Filtering](/storybook/testing/test-runner-filtering.md) - Ignoring stories with `.ignore.` pattern
+- [Storybook Setup Guide](/storybook/setup-storybook.md) - The `storybook:test` script and its configuration

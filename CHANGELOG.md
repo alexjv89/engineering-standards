@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- `storybook/` for Storybook 11 with `@storybook/addon-vitest`, checked against app-template. `setup-storybook.md`: packages, `.storybook/main.mjs`, `.storybook/preview.jsx`, `vitest.config.mjs`, the `storybook:test` script and the CI job, each linked to the template file and not copied; an app on Storybook 9/10 goes to the upgrade guide. `testing/testing-pattern-matching.md`: a file filter is a case-insensitive substring, not a regex (no escaped brackets; several filters separated by spaces); `-t` is a case-sensitive regex on the display name of a story. `testing/testing-development-workflow.md`: Vitest commands, no Storybook server, one story with `-t`, `--reporter=verbose`, `--browser.headless=false`. `mocking/actions.md`: the `mockServerActions` Vite plugin and `createMockAction`, not webpack and a Proxy. `documentation/mdx-component-docs.md`: blocks from `@storybook/addon-docs/blocks`, MDX in `main.mjs`. `.storybook/preview.jsx` in `documentation/custom-description-banner.md`, `decorators/placement.md`, `decorators/anti-patterns.md`. `principles/documentation/actual-patterns-not-aspirational.md`: its example names the Vitest setup, not `test-runner.js`
+
+### Changed
 - `ui/regression-stories.md`: for Storybook 11 with `@storybook/addon-vitest`. Every story sets a viewport (no test-runner hook), a wide screen uses the `desktop` viewport (1366 x 768), one desktop story per file asserts the width; CI runs `npm run storybook:test`; the skill link points to `va/ux-designer`
 
 ### Changed

@@ -1,12 +1,14 @@
 # Storybook Setup Guide
 
-Complete configuration checklist for setting up Storybook in a Next.js project following our engineering standards.
+The configuration checklist for Storybook 11 in a Next.js app: the packages, the files, the scripts and the CI job.
 
 ## Overview
 
-This is the entry point for configuring Storybook correctly. Follow this checklist to ensure all configuration files are in place and properly configured.
+Use this checklist to set up Storybook in a new app, or to audit the setup of an app. The app template is the working example for each file: [app-template](https://github.com/finopsbricks/app-template). Copy the files from it. Do not copy them from this note.
 
-**Time to complete**: ~30 minutes for fresh setup, ~15 minutes to audit existing setup
+Each story renders in Chromium (Vitest browser mode with Playwright), and its `play` function runs as a test.
+
+An app that is still on Storybook 9 or 10 with `@storybook/test-runner` must upgrade first. Follow the guide [Upgrade an app to current packages, Storybook 11 on Vitest](https://github.com/alexjv89/va-sor-engineer/blob/main/docs/upgrade-an-app-to-current-packages.md#storybook-11-on-vitest).
 
 ---
 
@@ -16,209 +18,69 @@ This is the entry point for configuring Storybook correctly. Follow this checkli
 
 ```bash
 npm install --save-dev \
-  @storybook/nextjs \
-  @storybook/test-runner \
-  @storybook/addon-a11y \
-  @storybook/addon-docs \
-  @chromatic-com/storybook \
   storybook \
+  @storybook/nextjs-vite \
+  @storybook/addon-vitest \
+  @storybook/addon-docs \
+  @storybook/addon-a11y \
+  vitest \
+  @vitest/browser-playwright \
   playwright \
-  concurrently \
-  wait-on
+  vite
 ```
 
-**Version requirements**:
-- Storybook: `^9.0.0`
-- Next.js: `^15.0.0`
-- Playwright: `^1.48.0`
+- All `storybook` and `@storybook/*` packages must have the same 11.x version.
+- `@storybook/addon-vitest` needs a Vite framework. Use `@storybook/nextjs-vite`, not `@storybook/nextjs` (webpack).
+- The template's `package.json` has the current versions: [package.json](https://github.com/finopsbricks/app-template/blob/main/package.json).
 
 ---
 
 ## Configuration Files Checklist
 
-### ✅ 1. Main Configuration (`.storybook/main.js`)
+### ✅ 1. Main Configuration (`.storybook/main.mjs`)
 
-**Purpose**: Core Storybook configuration
-
-**Required settings**:
-```javascript
-const path = require('path');
-
-const config = {
-  framework: "@storybook/nextjs",
-
-  stories: [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
-
-  addons: [
-    "@chromatic-com/storybook",
-    "@storybook/addon-docs",
-    "@storybook/addon-a11y",
-    "storybook/viewport",
-  ],
-
-  staticDirs: ["../public"],
-
-  parameters: {
-    nextjs: {
-      appDirectory: true, // Enable Next.js App Router support
-    },
-  },
-
-  webpackFinal: async (config) => {
-    // Universal action mocking (if using server actions)
-    const webpack = require('webpack');
-    config.plugins.push(
-      new webpack.NormalModuleReplacementPlugin(
-        /\/action(?:\.js)?$/,
-        path.resolve(__dirname, 'mocks/action.js')
-      )
-    );
-    return config;
-  }
-};
-
-export default config;
-```
+**Purpose**: Core Storybook configuration. Reference: [.storybook/main.mjs](https://github.com/finopsbricks/app-template/blob/main/.storybook/main.mjs).
 
 **Key features**:
-- ✅ Stories pattern covers all source files
-- ✅ A11y addon enabled
-- ✅ Next.js App Router support
-- ✅ Universal action mocking configured
+- ✅ The file is ESM (`.mjs`, with `import` and `import.meta.url`)
+- ✅ `framework: '@storybook/nextjs-vite'`
+- ✅ The stories pattern covers `src/**/*.mdx` and `src/**/*.stories.@(js|jsx|mjs|ts|tsx)`
+- ✅ Addons: `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`
+- ✅ `viteFinal` adds the `mockServerActions` plugin (see [Mocking Actions](/storybook/mocking/actions.md))
+- ✅ `viteFinal` adds the `@/` alias. The Next.js Vite plugin reads paths from `tsconfig.json` only, not from `jsconfig.json`.
+- ✅ `viteFinal` adds `prop-types` and `react-dom` to `optimizeDeps.include`
 
 ---
 
-### ✅ 2. Preview Configuration (`.storybook/preview.js`)
+### ✅ 2. Preview Configuration (`.storybook/preview.jsx`)
 
-**Purpose**: Global story settings, decorators, and parameters
+**Purpose**: Global story settings, decorators, and parameters. Reference: [.storybook/preview.jsx](https://github.com/finopsbricks/app-template/blob/main/.storybook/preview.jsx).
 
-**Required settings**:
-```javascript
-import { INITIAL_VIEWPORTS } from 'storybook/viewport';
-import '../src/app/globals.css';
-
-const preview = {
-  parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
-
-    // A11y testing configuration
-    a11y: {
-      test: 'todo', // Show violations without failing tests
-    },
-
-    // Viewport configuration
-    viewport: {
-      viewports: INITIAL_VIEWPORTS,
-    },
-
-    // Next.js configuration
-    nextjs: {
-      appDirectory: true,
-      navigation: {
-        pathname: '/',
-        query: {},
-      },
-    },
-
-    // Layout
-    layout: 'fullscreen',
-  },
-
-  // Default viewport (mobile-first)
-  initialGlobals: {
-    viewport: { value: 'mobile1', isRotated: false },
-  },
-
-  // Custom description banner decorator
-  decorators: [
-    (Story, context) => {
-      const description = context.parameters?.description;
-
-      return (
-        <div>
-          {description && (
-            <div className="px-4 py-2 mb-2 bg-sky-50 border-b-1 border-sky-600 text-sm leading-relaxed text-slate-700">
-              <span className='font-semibold'>Description: </span>{description}
-            </div>
-          )}
-          <Story />
-        </div>
-      );
-    },
-  ],
-};
-
-export default preview;
-```
+The file must be `.jsx`. Vite does not parse JSX in a `.js` file.
 
 **Key features**:
-- ✅ A11y testing enabled
-- ✅ Custom description banner
-- ✅ Mobile-first viewport default
-- ✅ Next.js App Router support
-- ✅ Global CSS imported
+- ✅ Global CSS imported (`../src/app/globals.css`)
+- ✅ A11y testing configured (`a11y.test`: `'todo'` shows violations without a failure; `'error'` fails CI)
+- ✅ `viewport.options`: `INITIAL_VIEWPORTS` from `storybook/viewport`, plus a `desktop` viewport (1366 x 768)
+- ✅ Mobile-first default viewport (`initialGlobals.viewport`: `mobile1`)
+- ✅ Next.js App Router support (`parameters.nextjs.appDirectory: true`)
+- ✅ Custom description banner decorator
 
-**Reference**: [Custom Description Banner](documentation/custom-description-banner.md)
+**Reference**: [Custom Description Banner](/storybook/documentation/custom-description-banner.md), [Regression Stories](/ui/regression-stories.md) (the viewport of each story)
 
 ---
 
-### ✅ 3. Test Runner Configuration (`.storybook/test-runner.js`)
+### ✅ 3. Story Test Configuration (`vitest.config.mjs`)
 
-**Purpose**: Configure automated testing with Playwright
-
-**Required settings**:
-```javascript
-const { getStoryContext } = require('@storybook/test-runner');
-
-module.exports = {
-  // Parallel test execution
-  workers: 2,
-
-  async preVisit(page, context) {
-    // Set consistent viewport
-    await page.setViewportSize({ width: 1366, height: 768 });
-  },
-
-  async postVisit(page, context) {
-    // Detect console errors
-    const errors = await page.evaluate(() => {
-      return window.__errors || [];
-    });
-
-    if (errors.length > 0) {
-      console.warn(`⚠️  Console errors in ${context.id}:`, errors);
-    }
-  },
-
-  // Playwright browser configuration
-  use: {
-    channel: 'chromium',
-    actionTimeout: 10000,
-    navigationTimeout: 30000,
-  },
-
-  // Retry configuration
-  retries: 1,
-};
-```
+**Purpose**: Run each story as a test in Chromium. Reference: [vitest.config.mjs](https://github.com/finopsbricks/app-template/blob/main/vitest.config.mjs).
 
 **Key features**:
-- ✅ Parallel execution (2 workers)
-- ✅ Consistent viewport
-- ✅ Console error detection
-- ✅ Automatic retries
+- ✅ One Vitest project, `storybook`, with the `storybookTest` plugin
+- ✅ Browser mode: headless Chromium through `@vitest/browser-playwright`
+- ✅ No setup file
+- ✅ No `.storybook/test-runner.js`. addon-vitest sizes the page from the viewport global of each story.
 
-**Reference**:
-- [Test Runner Config](testing/test-runner-config.md)
-- [Test Runner Hooks](testing/test-runner-hooks.md)
+Unit tests stay on Jest.
 
 ---
 
@@ -250,51 +112,14 @@ addons.setConfig({
 
 ### ✅ 5. Universal Action Mock (`.storybook/mocks/action.js`)
 
-**Purpose**: Mock Next.js server actions to prevent database errors
-
-**Required implementation**:
-```javascript
-const { fn } = require('storybook/test');
-
-console.log('🎭 Universal action mock loaded');
-
-const createMockAction = (functionName) => {
-  return fn()
-    .mockImplementation(async (...args) => {
-      console.log(`🎭 Mock ${functionName} called with:`, args);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      return {
-        success: true,
-        message: `Mock ${functionName} completed successfully`,
-      };
-    })
-    .mockName(functionName);
-};
-
-const mockCache = {};
-
-const handler = {
-  get(target, prop) {
-    if (typeof prop === 'string') {
-      if (!mockCache[prop]) {
-        mockCache[prop] = createMockAction(prop);
-      }
-      return mockCache[prop];
-    }
-    return undefined;
-  }
-};
-
-module.exports = new Proxy({}, handler);
-```
+**Purpose**: Mock Next.js server actions to prevent database errors. Reference: [.storybook/mocks/action.js](https://github.com/finopsbricks/app-template/blob/main/.storybook/mocks/action.js).
 
 **Key features**:
-- ✅ Dynamic mock creation
-- ✅ Automatic caching
-- ✅ Simulated API delays
-- ✅ Works with any action name
+- ✅ `createMockAction(name)` returns a `fn()` mock with the name of the action
+- ✅ Each mock logs its call, waits one second and returns a success result
+- ✅ The `mockServerActions` plugin in `main.mjs` makes one mock for each export of each `action.js` file
 
-**Reference**: [Mocking Actions](mocking/actions.md)
+**Reference**: [Mocking Actions](/storybook/mocking/actions.md)
 
 ---
 
@@ -309,30 +134,26 @@ Add these to your `package.json`:
   "scripts": {
     "storybook:dev": "storybook dev -p 6006",
     "storybook:build": "storybook build",
-    "storybook:serve": "npx serve storybook-static -l 6006",
-    "storybook:test": "test-storybook --verbose --junit",
-    "storybook:test:ci": "concurrently -k -s first -n \"SB,TEST\" -c \"magenta,blue\" \"npm run storybook:build && npm run storybook:serve\" \"wait-on tcp:6006 && npm run storybook:test\"",
+    "storybook:test": "vitest run --project=storybook",
     "storybook:coverage": "node scripts/storybook-coverage.js",
     "storybook:validate": "node scripts/validate-stories.mjs"
   }
 }
 ```
 
-### Granular Test Scripts (Optional but Recommended)
+`npm run storybook:test` does not need a Storybook server. Vitest builds the stories itself. To run some story files only, give a filter: [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md).
 
-Add feature-specific test scripts for faster development:
+**Reference**: [Testing Development Workflow](/storybook/testing/testing-development-workflow.md)
 
-```json
-{
-  "scripts": {
-    "storybook:test:ui": "test-storybook --json --outputFile test-results/ui.json src/components/ui",
-    "storybook:test:components": "test-storybook --json --outputFile test-results/components.json src/components",
-    "storybook:test:pages": "test-storybook --json --outputFile test-results/pages.json \"src/app/**\""
-  }
-}
-```
+---
 
-**Reference**: [Testing Development Workflow](testing/testing-development-workflow.md)
+## CI Job
+
+The `test-storybook` job in the template's [ci.yml](https://github.com/finopsbricks/app-template/blob/main/.github/workflows/ci.yml) runs the story tests on every push:
+
+1. It installs the dependencies and the Playwright Chromium browser (cached).
+2. It runs `npm run storybook:test -- --reporter=default --reporter=junit --outputFile.junit=junit-storybook.xml`.
+3. It publishes the JUnit file with `dorny/test-reporter` as `java-junit`.
 
 ---
 
@@ -353,7 +174,7 @@ Add feature-specific test scripts for faster development:
 - Generates console, markdown, and SVG badge reports
 - Fails CI if coverage < 100%
 
-**Reference**: [Coverage Script](testing/coverage-script.md)
+**Reference**: [Coverage Script](/storybook/testing/coverage-script.md)
 
 ---
 
@@ -382,9 +203,8 @@ Add feature-specific test scripts for faster development:
 ```
 project-root/
 ├── .storybook/
-│   ├── main.js                 ✅ Main configuration
-│   ├── preview.js              ✅ Preview configuration
-│   ├── test-runner.js          ✅ Test runner configuration
+│   ├── main.mjs                ✅ Main configuration
+│   ├── preview.jsx             ✅ Preview configuration
 │   ├── manager.js              ✅ UI theme configuration
 │   └── mocks/
 │       ├── action.js           ✅ Universal action mock
@@ -397,6 +217,7 @@ project-root/
 │   └── validate-stories.mjs    ✅ Story validation
 ├── src/
 │   └── **/*.stories.jsx        ✅ Story files co-located
+├── vitest.config.mjs           ✅ Story test configuration
 └── package.json                ✅ Scripts configured
 ```
 
@@ -423,24 +244,24 @@ npm run storybook:dev
 **Open any story and verify**:
 - ✅ Description banner appears at top (if story has `parameters.description`)
 - ✅ A11y panel shows accessibility checks
-- ✅ Viewport switcher works
+- ✅ Viewport switcher works, and it lists `Desktop`
 - ✅ Mobile viewport selected by default
-- ✅ Server actions are mocked (check console for 🎭 messages)
+- ✅ Server actions are mocked (the console shows `Mock <name> called with:`)
 
 ---
 
 ### 3. Run Tests
 
 ```bash
-npm run storybook:test:ci
+rm -rf node_modules/.cache node_modules/.vite
+npm run storybook:test
 ```
 
+CI starts with a cold Vite cache. Remove the cache first to test the same start.
+
 **Verify**:
-- ✅ Storybook builds successfully
-- ✅ Server starts on port 6006
-- ✅ Tests execute in parallel (2 workers)
+- ✅ Each story file shows as a test file, and each story as a test
 - ✅ Tests pass or fail with clear output
-- ✅ Console errors detected
 
 ---
 
@@ -475,12 +296,13 @@ npm run storybook:validate
 
 ## Common Issues & Solutions
 
-### Issue: Stories don't load
+### Issue: Stories do not load
 
 **Check**:
-1. Story pattern in `main.js` matches your file structure
+1. Story pattern in `main.mjs` matches your file structure
 2. Stories export a `default` meta object
-3. Next.js globals.css is imported in preview.js
+3. Next.js globals.css is imported in `preview.jsx`
+4. An import that starts with `@/` resolves: the alias is in `viteFinal`
 
 ---
 
@@ -488,17 +310,26 @@ npm run storybook:validate
 
 **Check**:
 1. Action mock in `.storybook/mocks/action.js` exists
-2. Webpack plugin in `main.js` is configured
-3. Console shows 🎭 mock messages
+2. The `mockServerActions` plugin is in `viteFinal` in `main.mjs`
+3. Console shows `Mock <name> called with:` messages
 
 ---
 
-### Issue: Tests timeout
+### Issue: Every test file fails with "Failed to fetch dynamically imported module"
+
+On a cold cache, Vite finds a dependency late and reloads, and the test run fails.
 
 **Check**:
-1. `test-runner.js` timeout values
-2. Increase `actionTimeout` and `navigationTimeout`
-3. Check for async operations without proper waiting
+1. `optimizeDeps.include` in `main.mjs` has `prop-types` and `react-dom`
+2. Run `rm -rf node_modules/.vite` and run the tests again
+
+---
+
+### Issue: A phone story passes at the wrong width
+
+**Check**:
+1. The story sets `globals.viewport` ([Regression Stories](/ui/regression-stories.md))
+2. `.storybook/test-runner.js` does not exist
 
 ---
 
@@ -506,8 +337,8 @@ npm run storybook:validate
 
 **Check**:
 1. `@storybook/addon-a11y` installed
-2. Addon listed in `main.js`
-3. `a11y` parameter in `preview.js`
+2. Addon listed in `main.mjs`
+3. `a11y` parameter in `preview.jsx`
 4. A11y panel visible in Storybook UI
 
 ---
@@ -515,7 +346,7 @@ npm run storybook:validate
 ### Issue: Description banner not showing
 
 **Check**:
-1. Decorator in `preview.js` configured
+1. Decorator in `preview.jsx` configured
 2. Story has `parameters.description` set
 3. Decorator wraps `<Story />` correctly
 
@@ -525,54 +356,54 @@ npm run storybook:validate
 
 Use this for rapid auditing of existing Storybook setups:
 
-- [ ] `.storybook/main.js` exists with correct framework
-- [ ] `.storybook/preview.js` exists with custom decorator
-- [ ] `.storybook/test-runner.js` exists with hooks
+- [ ] All `storybook` and `@storybook/*` packages are on the same 11.x version
+- [ ] `.storybook/main.mjs` exists with `@storybook/nextjs-vite` and `@storybook/addon-vitest`
+- [ ] `.storybook/preview.jsx` exists with custom decorator and the `desktop` viewport
+- [ ] `vitest.config.mjs` has the `storybook` project
+- [ ] `.storybook/test-runner.js` does not exist
 - [ ] `.storybook/manager.js` exists with theme
 - [ ] `.storybook/mocks/action.js` exists
 - [ ] `@storybook/addon-a11y` installed and configured
-- [ ] `@storybook/test-runner` installed
-- [ ] `playwright` installed
-- [ ] npm scripts configured (dev, build, test, test:ci)
+- [ ] `vitest`, `@vitest/browser-playwright` and `playwright` installed
+- [ ] npm scripts configured (`storybook:dev`, `storybook:build`, `storybook:test`)
+- [ ] The CI job runs `npm run storybook:test`
 - [ ] Coverage script exists
 - [ ] A11y testing enabled in preview
 - [ ] Description banner decorator configured
 - [ ] Mobile-first viewport default set
-- [ ] Test runner parallel workers configured
-- [ ] Console error detection in post-visit hook
 
 ---
 
 ## Next Steps After Setup
 
-1. **Write your first story**: [User Journey Pattern](storybook-user-journey-pattern.md)
-2. **Configure mock data**: [Mocking Data](mocking/data.md)
-3. **Add play functions**: [Play Functions Basics](play-functions/basics.md)
-4. **Organize stories**: [Title Convention](organization/title-convention.md)
-5. **Run tests**: [Testing Development Workflow](testing/testing-development-workflow.md)
+1. **Write your first story**: [User Journey Pattern](/storybook/storybook-user-journey-pattern.md)
+2. **Configure mock data**: [Mocking Data](/storybook/mocking/data.md)
+3. **Add play functions**: [Play Functions Basics](/storybook/play-functions/basics.md)
+4. **Organize stories**: [Title Convention](/storybook/organization/title-convention.md)
+5. **Run tests**: [Testing Development Workflow](/storybook/testing/testing-development-workflow.md)
 
 ---
 
 ## Reference Documentation
 
 ### Configuration
-- [Test Runner Config](testing/test-runner-config.md)
-- [Test Runner Hooks](testing/test-runner-hooks.md)
-- [Custom Description Banner](documentation/custom-description-banner.md)
+- [Custom Description Banner](/storybook/documentation/custom-description-banner.md)
+- [Regression Stories](/ui/regression-stories.md)
 
 ### Patterns
-- [User Journey Pattern](storybook-user-journey-pattern.md)
-- [Story Naming](organization/story-naming.md)
-- [Title Convention](organization/title-convention.md)
+- [User Journey Pattern](/storybook/storybook-user-journey-pattern.md)
+- [Story Naming](/storybook/organization/story-naming.md)
+- [Title Convention](/storybook/organization/title-convention.md)
 
 ### Testing
-- [Coverage Requirements](testing/coverage-requirements.md)
-- [Coverage Script](testing/coverage-script.md)
-- [Testing Development Workflow](testing/testing-development-workflow.md)
+- [Coverage Requirements](/storybook/testing/coverage-requirements.md)
+- [Coverage Script](/storybook/testing/coverage-script.md)
+- [Testing Development Workflow](/storybook/testing/testing-development-workflow.md)
+- [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md)
 
 ### Mocking
-- [Mocking Actions](mocking/actions.md)
-- [Mocking Data](mocking/data.md)
+- [Mocking Actions](/storybook/mocking/actions.md)
+- [Mocking Data](/storybook/mocking/data.md)
 
 ---
 
@@ -588,9 +419,3 @@ Use this for rapid auditing of existing Storybook setups:
 - When discovering new best practices
 - When configuration patterns change
 - When adding new required addons
-
----
-
-**Last Updated**: 2025-11-24
-**Status**: Living Document
-**Maintainer**: Engineering Standards Team

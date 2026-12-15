@@ -42,8 +42,8 @@ storybook/testing/
 storybook/testing/
 ├── coverage-script.md           ✅ scripts/storybook-coverage.js exists
 ├── coverage-reports.md          ✅ dev_docs/storybook/coverage-report.md exists
-├── test-runner-config.md        ✅ .storybook/test-runner.js exists
-└── test-runner-hooks.md         ✅ preVisit/postVisit hooks implemented
+├── testing-pattern-matching.md  ✅ storybook:test script takes file filters
+└── testing-development-workflow.md ✅ vitest.config.mjs has the storybook project
 ```
 
 **Verified**: Each file documents code that exists in the consuming project.
@@ -58,8 +58,8 @@ Before creating documentation, verify the pattern exists:
 # Document says scripts/coverage.js exists?
 ls scripts/coverage.js
 
-# Document says .storybook/test-runner.js has hooks?
-grep "preVisit" .storybook/test-runner.js
+# Document says vitest.config.mjs has the storybook project?
+grep "name: 'storybook'" vitest.config.mjs
 ```
 
 ### 2. Check Pattern is Used

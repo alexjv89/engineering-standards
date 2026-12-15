@@ -108,7 +108,7 @@ decorators: [
 ```
 
 ```javascript
-// GOOD: Global decorator in .storybook/preview.js
+// GOOD: Global decorator in .storybook/preview.jsx
 export const decorators = [
   (Story) => <QueryClientProvider client={query_client}><Story /></QueryClientProvider>,
 ];

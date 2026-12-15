@@ -51,7 +51,7 @@ export const SpecialCase = {
 Apply to ALL stories in the entire Storybook:
 
 ```javascript
-// .storybook/preview.js
+// .storybook/preview.jsx
 export const decorators = [
   (Story) => (
     <div style={{ fontFamily: 'Arial, sans-serif' }}>
@@ -84,7 +84,7 @@ When multiple decorators are present, they compose from innermost to outermost:
 
 **Example**:
 ```javascript
-// Global: .storybook/preview.js
+// Global: .storybook/preview.jsx
 export const decorators = [
   (Story) => <ThemeProvider><Story /></ThemeProvider>,
 ];

@@ -1,66 +1,21 @@
 # Storybook: Universal Action Mocking
 
-Auto-mock server actions using a Proxy pattern for zero-boilerplate story setup.
+Mock every server action automatically, so a story needs no setup for the actions that its component calls.
 
-## Universal Action Proxy
+Stories run in the browser, so a server action cannot reach the database. Every import of an `action.js` file under `src/` resolves to a mock module. The mock module has the same export names, and each export is a `fn()` mock.
 
-Automatically mock any server action without manual setup:
+## The Mock Action
 
-```javascript
-// .storybook/mocks/action.js
-const { fn } = require('storybook/test');
+`.storybook/mocks/action.js` exports `createMockAction(name)`. It returns a `fn()` mock that logs its call, waits one second and returns a success result. Reference: [.storybook/mocks/action.js](https://github.com/finopsbricks/app-template/blob/main/.storybook/mocks/action.js) in the app template.
 
-const createMockAction = (functionName) => {
-  return fn()
-    .mockImplementation(async (...args) => {
-      console.log(`Mock ${functionName} called with:`, args);
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate delay
-      return {
-        success: true,
-        message: `Mock ${functionName} completed successfully`,
-      };
-    })
-    .mockName(functionName);
-};
+The mock keeps its implementation in `fn()`. Why: [Storybook action mocks keep their implementation in fn()](https://github.com/alexjv89/va-ux-designer/blob/main/docs/storybook-action-mocks-keep-their-implementation-in-fn.md).
 
-// Proxy pattern for dynamic exports
-const mockCache = {};
-const handler = {
-  get(target, prop) {
-    if (typeof prop === 'string') {
-      if (!mockCache[prop]) {
-        mockCache[prop] = createMockAction(prop);
-      }
-      return mockCache[prop];
-    }
-    return undefined;
-  }
-};
+## The Vite Plugin
 
-module.exports = new Proxy({}, handler);
-```
+The `mockServerActions` plugin in `.storybook/main.mjs` replaces the imports. `viteFinal` adds it before the other plugins. Reference: [.storybook/main.mjs](https://github.com/finopsbricks/app-template/blob/main/.storybook/main.mjs).
 
-## Webpack Configuration
-
-Configure webpack to replace action imports:
-
-```javascript
-// .storybook/main.js
-const path = require('path');
-const webpack = require('webpack');
-
-module.exports = {
-  webpackFinal: async (config) => {
-    config.plugins.push(
-      new webpack.NormalModuleReplacementPlugin(
-        /\/action(?:\.js)?$/,
-        path.resolve(__dirname, 'mocks/action.js')
-      )
-    );
-    return config;
-  }
-};
-```
+- `resolveId` sends each import of an `action.js` file under `src/` to a virtual module. It skips the imports of the mock module itself.
+- `load` reads the export names of the real `action.js` file. It exports one `createMockAction(name)` mock for each name.
 
 ## Usage in Stories
 
@@ -88,9 +43,10 @@ export const InteractiveTest = {
 ## Benefits
 
 1. **Zero Boilerplate** - Actions auto-mock without manual setup
-2. **Consistent Delays** - All actions simulate realistic 1s delay
-3. **Debugging Support** - Console logs show all mock calls
-4. **Named Mocks** - mockName() provides clear error messages
+2. **Same Exports** - Each mock module exports the names of its real `action.js` file
+3. **Consistent Delays** - All actions simulate realistic 1s delay
+4. **Debugging Support** - Console logs show all mock calls
+5. **Named Mocks** - mockName() provides clear error messages
 
 ## Related Notes
 - [Mock Data Organization](/storybook/mocking/data.md)

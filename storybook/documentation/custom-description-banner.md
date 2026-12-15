@@ -6,7 +6,7 @@ Custom Storybook pattern that displays story descriptions directly in the canvas
 
 This is a **custom implementation** (not standard Storybook) that displays story context directly in the visual canvas as a banner above the component.
 
-**Implementation**: Custom decorator in `.storybook/preview.js`
+**Implementation**: Custom decorator in `.storybook/preview.jsx`
 
 ```javascript
 decorators: [
@@ -155,7 +155,7 @@ Story context currently appears in both JSDoc comments and `parameters.descripti
 ## Implementation Details
 
 The custom decorator:
-- Lives in `.storybook/preview.js`
+- Lives in `.storybook/preview.jsx`
 - Applies to ALL stories globally
 - Reads `context.parameters?.description`
 - Renders a styled banner with Tailwind classes:
@@ -166,7 +166,7 @@ The custom decorator:
 
 ## Customization Options
 
-To modify the banner appearance, edit the decorator in `.storybook/preview.js`:
+To modify the banner appearance, edit the decorator in `.storybook/preview.jsx`:
 
 ```javascript
 // Change colors

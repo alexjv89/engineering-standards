@@ -2,45 +2,33 @@
 
 Daily workflows for testing stories during active development.
 
+The story tests do not need a Storybook server. Vitest builds the stories itself. Run `npm run storybook:dev` only to look at the stories in the browser.
+
 ## Iterative Development
 
 When actively working on a component:
-
-### Setup
-
-```bash
-# Terminal 1: Keep Storybook running
-npm run storybook:dev
-
-# Terminal 2: Watch mode for specific component
-npx test-storybook --watch --pattern="FileDropzone"
-```
-
-**Result**: Tests automatically re-run when `FileDropzone.stories.js` changes.
-
-**Benefits**:
-- Instant feedback on story changes
-- No need to manually re-run tests
-- Fast iteration cycle
 
 ### Development Loop
 
 1. Edit component (`FileDropzone.jsx`)
 2. Edit stories (`FileDropzone.stories.jsx`)
-3. Watch terminal - tests auto-run
+3. Run the tests of that file:
+   ```bash
+   npm run storybook:test -- FileDropzone
+   ```
 4. Fix issues, repeat
 
-**Time savings**: 10x faster than running full suite each time.
+A filter runs only the files that you work on, so the loop is fast. Filter syntax: [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md).
 
 ## Before Committing
 
-Ensure your changes don't break other components:
+Make sure that your changes do not break other components:
 
 ### Step 1: Test Modified Components
 
 ```bash
 # Test only components you changed
-npx test-storybook --pattern="Button|Card"
+npm run storybook:test -- Button Card
 ```
 
 **Quick validation** of your specific changes.
@@ -49,10 +37,10 @@ npx test-storybook --pattern="Button|Card"
 
 ```bash
 # If step 1 passes, run everything
-npm run storybook:test:ci
+npm run storybook:test
 ```
 
-**Ensures** no unintended side effects.
+**Ensures** no unintended side effects. CI runs the same script on every push.
 
 ### Step 3: Check Coverage
 
@@ -60,7 +48,7 @@ npm run storybook:test:ci
 npm run storybook:coverage
 ```
 
-**Verifies** coverage hasn't dropped.
+**Verifies** that the coverage did not drop.
 
 ## Writing New Stories
 
@@ -93,19 +81,15 @@ export const AfterUserClicksAction = {
 };
 ```
 
-### 3. Test in Watch Mode
+### 3. Run Its Tests
 
 ```bash
-# Terminal 1: Storybook dev
-npm run storybook:dev
-
-# Terminal 2: Watch tests for Button
-npx test-storybook --watch --pattern="Button"
+npm run storybook:test -- Button
 ```
 
 ### 4. Add More Stories
 
-Add stories for different user scenarios, watch tests pass.
+Add stories for different user scenarios, and run the tests again.
 
 ### 5. Verify Coverage
 
@@ -122,39 +106,46 @@ When a story test fails:
 ### 1. Identify Failure
 
 ```bash
-npx test-storybook --pattern="FailingComponent"
+npm run storybook:test -- FailingComponent
 ```
 
-### 2. Run in Verbose Mode
+### 2. Run One Story
 
 ```bash
-npx test-storybook --pattern="FailingComponent" --verbose
+npx vitest run --project=storybook FailingComponent -t 'Story Display Name'
 ```
 
-See detailed logs.
+`-t` matches the display name of the story ("On A Phone" for the export `OnAPhone`).
 
-### 3. Run in Headed Mode
+### 3. Run in Verbose Mode
 
 ```bash
-npx test-storybook --pattern="FailingComponent" --headed
+npx vitest run --project=storybook FailingComponent --reporter=verbose
 ```
 
-Watch browser execute test.
+Shows one line for each story, with its time.
 
-### 4. Fix and Re-test
+### 4. Run in Headed Mode
 
-Edit story, watch tests auto-run (if in watch mode).
+```bash
+npx vitest run --project=storybook FailingComponent --browser.headless=false
+```
+
+Opens Chromium, so you can watch the story render and its `play` function run.
+
+### 5. Fix and Re-test
+
+Edit the story or the component, and run the tests of that file again.
 
 ## Working on Multiple Components
 
-Testing several components you're modifying:
+Test the components that you change:
 
 ```bash
-# Watch multiple components
-npx test-storybook --watch --pattern="Button|Card|Form"
+npm run storybook:test -- Button Card Form
 ```
 
-All three components' tests re-run on changes to any of their stories.
+The story files of all three components run.
 
 ## Combining with Coverage Checks
 
@@ -162,7 +153,7 @@ After implementing stories:
 
 ```bash
 # 1. Test specific component
-npx test-storybook --pattern="Button"
+npm run storybook:test -- Button
 
 # 2. Verify coverage improved
 npm run storybook:coverage
@@ -172,68 +163,40 @@ npm run storybook:coverage
 
 ## Performance Tips
 
-### Use Patterns to Avoid Full Suite
+### Use Filters to Avoid Full Suite
 
 **Slow**:
 ```bash
-# Runs all 100 stories (~60s)
-npm run storybook:test:ci
+# Runs every story file
+npm run storybook:test
 ```
 
 **Fast**:
 ```bash
-# Runs 5 stories (~5s)
-npx test-storybook --pattern="Button"
+# Runs the Button story files only
+npm run storybook:test -- Button
 ```
 
-**During development**: Always use patterns for speed.
+**During development**: Always use filters for speed.
 
 **Before committing**: Run full suite to ensure no regressions.
-
-### Keep Storybook Dev Running
-
-**Don't**:
-```bash
-# Starting dev server takes time
-npm run storybook:dev
-npx test-storybook --pattern="Button"
-# ... kill dev server ...
-# ... restart for next test ...
-```
-
-**Do**:
-```bash
-# Terminal 1: Leave running all day
-npm run storybook:dev
-
-# Terminal 2: Run tests as needed
-npx test-storybook --pattern="Button"
-npx test-storybook --pattern="Card"
-# ... dev server stays up ...
-```
-
-**Time savings**: ~10 seconds per test run (no server startup).
 
 ## Quick Reference
 
 ### Daily Development
 
 ```bash
-# Terminal 1
-npm run storybook:dev
-
-# Terminal 2
-npx test-storybook --watch --pattern="ComponentName"
+npm run storybook:test -- ComponentName
 ```
 
 ### Before Commit
 
 ```bash
 # 1. Modified components only
-npx test-storybook --pattern="Button|Card"
+npm run storybook:test -- Button Card
 
 # 2. Full suite
-npm run storybook:test:ci
+npm run storybook:test
 
 # 3. Coverage check
 npm run storybook:coverage
@@ -242,15 +205,18 @@ npm run storybook:coverage
 ### Debugging
 
 ```bash
+# One story
+npx vitest run --project=storybook Component -t 'Story Display Name'
+
 # Verbose logs
-npx test-storybook --pattern="Component" --verbose
+npx vitest run --project=storybook Component --reporter=verbose
 
 # Show browser
-npx test-storybook --pattern="Component" --headed
+npx vitest run --project=storybook Component --browser.headless=false
 ```
 
 ## Related Notes
 
-- [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md) - Pattern syntax and filtering
-- [Test Runner Config](/storybook/testing/test-runner-config.md) - Configuration settings
+- [Testing Pattern Matching](/storybook/testing/testing-pattern-matching.md) - Filter syntax
+- [Storybook Setup Guide](/storybook/setup-storybook.md) - The `storybook:test` script and its configuration
 - [Coverage Reports](/storybook/testing/coverage-reports.md) - Understanding coverage output
