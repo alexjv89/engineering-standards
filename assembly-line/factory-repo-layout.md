@@ -26,7 +26,7 @@ factory-<org>/
 │   ├── lines/<LINE>.md                   one note per line family
 │   ├── wip/  issues/  decisions/
 ├── .env.example                          every variable the factory reads
-└── CLAUDE.md                             how to work in the repo; links the line notes
+└── CLAUDE.md                             points to the README, docs/lines/ and the standards
 ```
 
 - **A helper one station uses** stays in its folder. It moves to `utils/` when a second station

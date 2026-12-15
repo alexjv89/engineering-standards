@@ -1,4 +1,4 @@
-# Thin README
+# A README Is the Front Door, Not the Manual
 
 A repo's `README.md` is its front door, not its manual. It says what the repo is, how to
 install it, shows one example, and links to where the real documentation lives.
@@ -19,8 +19,16 @@ Everything else lives where its reader reaches for it:
 |---|---|---|
 | How to use it: guides, every option, every command, every export | the user | the public docs (or `docs/` for an internal tool with no site) |
 | How it works inside: mechanisms, data flow, design reasons | the developer maintaining it | `docs/architecture/` or a similar topic folder |
-| How to work in the repo: commands, conventions, release steps | a contributor or their agent | `CONTRIBUTING.md`, `CLAUDE.md` |
+| How to work in the repo: conventions, release steps | a contributor or their agent | `docs/architecture/`, `docs/guides/` (a [thin CLAUDE.md](/principles/documentation/structure/thin-claude-md.md) points there; it holds none of it) |
 | What changed, when | anyone questioning it | `CHANGELOG.md`, decision records |
+
+- **A list that grows is a pointer.** Commands, options, endpoints, environment variables,
+  files: say where the list lives ("the `scripts` in `package.json`", "`acme-cli --help`",
+  `docs/reference/`), or give the command that prints it. A copied list is stale the day the
+  next item is added.
+- **A repo made from a template takes the template's README shape.** The template repo's
+  README is the shape; what every repo made from it shares (stack, folders, auth) lives once,
+  in the template repo's `docs/architecture/`, and each README links there.
 
 ## Why
 
@@ -63,6 +71,7 @@ acme-cli entries list --account cash --limit 2
 
 - Does the README fit on about one screen (roughly 40–80 lines)?
 - Is every section one of the five above? Move the rest to its home in the table.
+- Is every list that grows (commands, options, env vars) a pointer or a command, not a copy?
 - Is any reference (an option, a command, an export) only in the README? Move it to the docs
   first, then cut it.
 - Do the first 20 lines hold the install command and a docs link?

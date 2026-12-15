@@ -94,7 +94,7 @@ Going over is a signal that education has crept in.
 ✅  Read architecture/jsdoc/syntax/jsdoc-basic-annotations.md first
 ```
 
-**Project-specific content** — parser names, component lists, hardcoded file paths, domain types. These belong in the project's own CLAUDE.md or a project-local slash command:
+**Project-specific content** — parser names, component lists, hardcoded file paths, domain types. These belong in the project's own `docs/` or a project-local slash command:
 ```
 ❌  Look for "New parsers for bank statements" as MINOR bump indicators
 ✅  Categorize changes from commit messages and diff output

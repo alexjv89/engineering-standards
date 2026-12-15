@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- `principles/documentation/structure/thin-claude-md.md`: a repo's CLAUDE.md imports its README and points to `docs/`, the template repo's base, the standards and `~/.claude/CLAUDE.md`; it holds no fact. Where each displaced fact goes; a VA's CLAUDE.md keeps the role's instructions. Decision `0003`
+
+### Changed
+- `templates/CLAUDE.md.template`: the thin template, replacing the template that restated the standards (and said variables are `camelCase`). Decision `0003`
+- `CLAUDE.md` (this repo's): thin; it imports the README and points to `principles/documentation/`
+- `README.md` (this repo's): the front door only, 221 to 39 lines. Note counts, the folder tree, use-case recipes and the note template are gone: the folders and `principles/documentation/` hold them
+- `principles/documentation/structure/thin-readme.md`: "how to work in the repo" lives in `docs/architecture/` and `docs/guides/`, not CLAUDE.md. Its H1 takes the statement form ("A README Is the Front Door, Not the Manual"; decision `0001`). Two rules from the app README pilot: a list that grows is a pointer or a command, not a copy; a repo made from a template takes the template's README shape, and the shared base lives once in the template's `docs/architecture/`
+- `assembly-line/a-note-per-line.md`, `assembly-line/factory-repo-layout.md`: CLAUDE.md points to `docs/lines/` and names no line
+- `principles/slash-commands.md`: project-specific content goes in the project's `docs/`, not its CLAUDE.md
+
 ### Removed
 - `storybook/testing/test-runner-hooks.md` and `storybook/testing/test-runner-filtering.md`: `@storybook/test-runner` is not in the Storybook 11 setup. `storybook/testing/test-runner-config.md` became `storybook/testing/vitest-config.md`, a short note on `vitest.config.mjs` that links to app-template; `setup-storybook.md` and the two testing notes link it
 

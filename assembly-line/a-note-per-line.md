@@ -1,8 +1,8 @@
 # A Note per Line
 
 Each line family has one knowledge note, `docs/lines/<LINE>.md`, that says how the line works as
-built. CLAUDE.md links the notes; it doesn't describe the lines. A WIP plans a change to a line;
-the note is where the line's design lives once it runs.
+built. CLAUDE.md points to `docs/lines/`; it does not list or describe the lines. A WIP plans a
+change to a line; the note is where the line's design lives once it runs.
 
 ## The Shape
 
@@ -44,7 +44,7 @@ the note is where the line's design lives once it runs.
 - The Flow diagram's bins match each station's `conveyor.from` (`al-orc stations show <CODE>`).
 - Every config key in the station's `configSchema` is in Configuration.
 - The note has no date, status word or link into `docs/wip`, `docs/issues` or `docs/decisions`.
-- CLAUDE.md names each line in a line or a table row and links its note.
+- CLAUDE.md points to `docs/lines/` and names no line: `ls docs/lines` is the list ([A Repo's CLAUDE.md Only Points](/principles/documentation/structure/thin-claude-md.md)).
 
 ## Related Notes
 
