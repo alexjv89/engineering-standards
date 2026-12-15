@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- `ui/regression-stories.md`: for Storybook 11 with `@storybook/addon-vitest`. Every story sets a viewport (no test-runner hook), a wide screen uses the `desktop` viewport (1366 x 768), one desktop story per file asserts the width; CI runs `npm run storybook:test`; the skill link points to `va/ux-designer`
+
+### Changed
 - `assembly-line/review-a-line-against-the-method.md`: the Loops row no longer asks for a third station that decides; the waiting station can decide, as in `method/waiting` (INW files approved and rejected)
 
 ### Added
