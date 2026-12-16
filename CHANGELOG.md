@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `principles/documentation/structure/thin-claude-md.md`: a repo's CLAUDE.md imports its README and points to `docs/`, the template repo's base, the standards and `~/.claude/CLAUDE.md`; it holds no fact. Where each displaced fact goes; a VA's CLAUDE.md keeps the role's instructions. Decision `0003`
 
 ### Changed
+- `principles/slash-commands.md`: the examples no longer name the `code:*` commands, which device-setup retired (roles decision `0013`)
 - `templates/CLAUDE.md.template`: the thin template, replacing the template that restated the standards (and said variables are `camelCase`). Decision `0003`
 - `CLAUDE.md` (this repo's): thin; it imports the README and points to `principles/documentation/`
 - `README.md` (this repo's): the front door only, 221 to 39 lines. Note counts, the folder tree, use-case recipes and the note template are gone: the folders and `principles/documentation/` hold them

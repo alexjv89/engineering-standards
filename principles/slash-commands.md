@@ -62,19 +62,19 @@ Not every section is required. Action commands often skip "Output Format". Workf
 
 ### Review Commands
 Audit the codebase, generate a report. Must have: standards reference, output file, report template.
-Example: `code:review:jsdoc:coverage`
+Example: a command that reports which functions lack JSDoc.
 
 ### Action Commands
 Modify files or run operations. Must have: clear process steps, result summary.
-Example: `code:dev:stage`, `code:dev:add-types`
+Example: `alex:video-transform` (shrinks or converts a video).
 
 ### Workflow Commands
 Guide a multi-step development process. Must have: pre-flight checks, sequential phases, verification steps.
-Example: `code:dev:build-feature`
+Example: a command that takes a feature from plan to tests to commit.
 
 ### Generator Commands
 Create new files from templates. Must have: input gathering, file location, confirmation.
-Example: `code:generators:create-review-command`
+Example: a command that creates a new repo from a template.
 
 ## Length Guidelines
 
