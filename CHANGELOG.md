@@ -7,10 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- `architecture/nextjs-session-cookie-is-a-hint-not-proof.md`: how an app checks a session. The cookie is a hint; when the server finds no session, the app deletes every session cookie on the parent domain and goes to `/login` once; nothing redirects away from `/login` on cookie presence alone; a 401 from the auth service means signed out (redirect, never throw); a renew helper never marks a null session as renewed. From the sign-in loop of 2026-12-15/16, after the rotation of the consoles' auth secret. The issue on which routes need a session links it and stays open for the rest
 - `principles/deprecated-patterns-must-go.md`: when a new pattern replaces an old one, every active repo moves off the deprecated one in one rollout; only archived repos stay. Several accepted patterns may coexist. Alex, 2026-12-16: an old pattern left in place "will get confused as the dominant pattern and then mistakes repeat"
 - `principles/documentation/structure/thin-claude-md.md`: a repo's CLAUDE.md imports its README and points to `docs/`, the template repo's base, the standards and `~/.claude/CLAUDE.md`; it holds no fact. Where each displaced fact goes; a VA's CLAUDE.md keeps the role's instructions. Decision `0003`
 
 ### Changed
+- `deployment/ship-and-verify.md`: the production smoke check of a change to sign-in, sessions, the auth service or its secret checks a real signed-in session and a stale cookie, on the auth service and on each app that depends on it (the same incident)
 - `principles/slash-commands.md`: the examples no longer name the `code:*` commands, which device-setup retired (roles decision `0013`)
 - `templates/CLAUDE.md.template`: the thin template, replacing the template that restated the standards (and said variables are `camelCase`). Decision `0003`
 - `CLAUDE.md` (this repo's): thin; it imports the README and points to `principles/documentation/`
