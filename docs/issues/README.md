@@ -4,7 +4,7 @@ Problems noticed in engineering-standards. Format: `engineering-standards/git-wo
 
 | Issue | Priority | Workaround |
 |---|---|---|
-| [Six READMEs are still long because other sessions left uncommitted work in their `docs/`](./six-readmes-wait-on-other-sessions-uncommitted-docs.md) | P4 | None needed |
+| [Three READMEs are still long because other sessions left uncommitted work in their `docs/`](./three-readmes-wait-on-other-sessions-uncommitted-docs.md) | P4 | None needed |
 | [CLI output rules every wrapper follows live only in fob-orc](./cli-output-conventions-live-in-one-repo.md) | P3 | Read fob-orc's note |
 | [Apps depend on lib-ui three ways, under two package names, from two GitHub owners, and no standard picks one](./lib-ui-installed-three-ways.md) | P3 | None |
 | [Apps decide which routes need a session in three different ways, and no standard picks one](./no-standard-for-auth-middleware-routes.md) | P3 | None |
