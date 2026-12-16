@@ -11,9 +11,11 @@ question.
 
 - **The cookie is a hint.** The proxy (`src/proxy.js`), a page and a helper must never treat the
   presence of a cookie as a valid session.
-- **No session for a cookie: delete the cookie, then go to `/login` once.** Delete every session
-  cookie: `session_token` and `session_data`, with the `__Secure-` name and the plain name, on
-  the parent domain that `COOKIE_DOMAIN` sets. Then redirect to `/login`.
+- **No session for a cookie: delete the cookie, then go to `/login` once.** The auth service
+  (the console) deletes every session cookie: `session_token` and `session_data`, with the
+  `__Secure-` name and the plain name, on the parent domain that its `COOKIE_DOMAIN` sets. An app
+  that shares the cookie deletes nothing: it sends the user to the console login. Behind a reverse
+  proxy an app sees `request.url` as `http://localhost:<port>`, so it can't tell the cookie's domain.
 - **Nothing redirects away from `/login` on cookie presence alone.** A redirect from `/login`
   to `/` or to a `callbackUrl` needs a session that the server found.
 - **A 401 from the auth service means "signed out".** Redirect to login. Never throw: a throw
@@ -56,8 +58,9 @@ if (!response.ok) throw new Error('auth service failed');   // a 401 becomes a 5
 
 - Search the proxy for a decision that uses only the cookie (`!!session_token`). Does it
   redirect away from `/login`?
-- Where the server finds no session, does the code delete all the session cookies, on the
-  parent domain, before the redirect?
+- In the auth service: where the server finds no session, does the code delete all the session
+  cookies, on the `COOKIE_DOMAIN` parent domain, before the redirect? In an app: does it redirect
+  to the console login without deleting cookies itself?
 - Does each call to the auth service handle a 401 as "signed out", with a redirect and no throw?
 - Does the renew helper skip the "renewed" marker when the session is null?
 - Test it in a browser: sign in, make the cookie stale (change the secret, or corrupt the
