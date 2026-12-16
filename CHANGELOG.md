@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- `principles/one-pattern-in-every-active-repo.md`: when a new pattern replaces an old one, every active repo moves to it in one rollout; only archived repos stay. Alex, 2026-12-16: an old pattern left in place "will get confused as the dominant pattern and then mistakes repeat"
 - `principles/documentation/structure/thin-claude-md.md`: a repo's CLAUDE.md imports its README and points to `docs/`, the template repo's base, the standards and `~/.claude/CLAUDE.md`; it holds no fact. Where each displaced fact goes; a VA's CLAUDE.md keeps the role's instructions. Decision `0003`
 
 ### Changed

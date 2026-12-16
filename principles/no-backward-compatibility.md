@@ -49,3 +49,4 @@ Before writing a compatibility shim, ask: **"Who calls the old shape that I cann
 - [Propagation Risk](/principles/propagation-risk.md) — retired terms left as residue re-infect new contexts
 - [No Hidden Side Effects](/principles/no-hidden-side-effects.md)
 - [JavaScript with JSDoc](/principles/javascript-with-jsdoc.md) — same fewer-moving-parts philosophy
+- [One Pattern in Every Active Repo](/principles/one-pattern-in-every-active-repo.md) — the same rule across repos: a new pattern reaches every active repo
