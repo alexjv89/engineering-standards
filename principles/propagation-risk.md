@@ -71,4 +71,4 @@ A stricter version: `git log -S '<old-term>'` should bottom out at sealed-histor
 - [WIP Files](/git-workflow/wip-files.md)
 - [Branch Naming](/git-workflow/branch-naming.md)
 - [No Hidden Side Effects](/principles/no-hidden-side-effects.md)
-- [One Pattern in Every Active Repo](/principles/one-pattern-in-every-active-repo.md) — a pattern replaced in some repos and not others re-infects the rest
+- [Deprecated Patterns Must Go](/principles/deprecated-patterns-must-go.md) — a pattern replaced in some repos and not others re-infects the rest
