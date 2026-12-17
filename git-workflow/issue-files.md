@@ -85,7 +85,7 @@ An open issue with no decision is normal. It waits for triage, carrying its prio
 
 An issue carries a priority from [Priority Levels](/git-workflow/priority-levels.md). Set it from the urgency and impact for whoever hit the problem. When the issue becomes a WIP, the WIP sets its own priority in its own repo, and the two can differ.
 
-It also names the project of the work that hit it. Deciding which issues to fix spends time, so the decision follows the projects' multiples like any other work. A WIP made from an issue usually serves the same project, even when the fix lands in another repo.
+It also names the project of the work that hit it. Deciding which issues to fix spends time, so the decision follows the projects' multiples like any other work ([WIP files](/git-workflow/wip-files.md#project) says what a project is). A WIP made from an issue usually serves the same project, even when the fix lands in another repo.
 
 ## Linking Issues and WIPs
 

@@ -92,16 +92,16 @@ and a `BLOCKED` P1 is still a P1. Change the level (and its reason) when the fac
 
 ## Project
 
-The line after the priority names the project the WIP serves, as a key from the owner's project tree:
+The line after the priority names the project the WIP serves, as a key from the owner's project tree. A project tree is the owner's list of projects, which nest; one that sets a payoff and a multiple is a bet, and work under no payoff is upkeep. An owner who keeps no project tree leaves the line out.
 
 ```markdown
 ## Priority: P2: the main path for a new user; nobody can try it in one command yet
 ## Project: try-it-in-five-minutes
 ```
 
-- **Name the most fitting project,** usually the most specific one. Work on a parent project doesn't show when the owner picks one of its children for the week.
+- **Name the most fitting project,** usually the most specific one. Work on a parent project is not in the list when the owner picks one of its children for the week.
 - **The repo suggests a project, but the WIP's line wins.** A WIP in an app's repo can serve a client's project.
-- **A WIP serves one project.** A project may carry a payoff and a multiple; that makes it a bet, and its children inherit it. A project without one is upkeep.
+- **A WIP serves one project.**
 
 Priority ranks work inside a repo; the project's multiple says which work gets the owner's time, across repos. Neither adjusts the other.
 
