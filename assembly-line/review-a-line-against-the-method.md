@@ -65,6 +65,7 @@ Rules the public docs leave out:
 
 ## Related Notes
 
+- [A Line Is for Work That Can Wait for a Person](/assembly-line/a-line-is-for-work-that-can-wait-for-a-person.md)
 - [A Note per Line](/assembly-line/a-note-per-line.md)
 - [Factory Repo Layout](/assembly-line/factory-repo-layout.md)
 - [Solve Problems You Have Seen](/principles/solve-problems-you-have-seen.md)

@@ -3,7 +3,7 @@
 How we build lines and factories on [Assembly Line](https://assemblyline.sh). The method (how to
 cut a line, bins, verdicts, waiting, goal state) and the runtime's guides are public at
 [assemblyline.sh/docs](https://assemblyline.sh/docs) and aren't repeated here. These notes hold
-the house rules the public docs don't: how a factory repo is laid out, how a station calls a
+the house rules the public docs don't: when work belongs on a line at all, how a factory repo is laid out, how a station calls a
 model, where shared code lives, how checks and credentials are built, and how a line is written
 up.
 
