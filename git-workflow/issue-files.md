@@ -30,7 +30,7 @@ Name an issue after where the fix would land and what's wrong: `ledger-…`, `fo
 
 ## Status: OPEN
 ## Priority: [P0–P4]: [one-line reason]
-## Bet: [the bet of the work that hit it, or none]
+## Project: [the project of the work that hit it: a key from the owner's project tree]
 ## App: [the app, library or CLI where the fix would land], or ## Company: [whose data it is] for a problem in a company's own data
 
 ## Summary
@@ -81,11 +81,11 @@ An open issue with no decision is normal. It waits for triage, carrying its prio
 | `RESOLVED (YYYY-MM-DD): <what changed>` | Fixed, by a WIP or by someone else; say what shipped and how it was checked. Then delete the file |
 | `LIVING WITH IT: <reason>` | We accept the problem; the issue stays open as the record of it |
 
-## Priority and Bet
+## Priority and Project
 
 An issue carries a priority from [Priority Levels](/git-workflow/priority-levels.md). Set it from the urgency and impact for whoever hit the problem. When the issue becomes a WIP, the WIP sets its own priority in its own repo, and the two can differ.
 
-It also carries the bet of the work that hit it: the payoff that work serves, or `none`. Deciding which issues to fix spends time, so the decision follows the bets like any other work. A WIP made from an issue usually serves the same bet, even when the fix lands in another repo.
+It also names the project of the work that hit it. Deciding which issues to fix spends time, so the decision follows the projects' multiples like any other work. A WIP made from an issue usually serves the same project, even when the fix lands in another repo.
 
 ## Linking Issues and WIPs
 

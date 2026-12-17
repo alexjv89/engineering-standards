@@ -33,7 +33,7 @@ api-endpoint-planning.md          # Planning document
 
 ## Status: [STATE]
 ## Priority: [P0–P4]: [one-line reason]
-## Bet: [the bet this work serves, or none]
+## Project: [the project this work serves: a key from the owner's project tree]
 
 [One-paragraph summary of what this work accomplishes]
 
@@ -90,16 +90,20 @@ The levels and how to choose one are in [Priority Levels](/git-workflow/priority
 Priority is independent of status: a `COMPLETE` WIP keeps its last priority until it's deleted,
 and a `BLOCKED` P1 is still a P1. Change the level (and its reason) when the facts change.
 
-## Bet
+## Project
 
-The line after the priority names the bet the WIP serves: the payoff it moves, as a key from the owner's list of bets, or `none` for upkeep and fixes no bet needs:
+The line after the priority names the project the WIP serves, as a key from the owner's project tree:
 
 ```markdown
 ## Priority: P2: the main path for a new user; nobody can try it in one command yet
-## Bet: assembly-line-public
+## Project: try-it-in-five-minutes
 ```
 
-A WIP serves at most one bet. Priority ranks work inside a repo; the bet says why the work exists, across repos. Neither adjusts the other.
+- **Name the most fitting project,** usually the most specific one. Work on a parent project doesn't show when the owner picks one of its children for the week.
+- **The repo suggests a project, but the WIP's line wins.** A WIP in an app's repo can serve a client's project.
+- **A WIP serves one project.** A project may carry a payoff and a multiple; that makes it a bet, and its children inherit it. A project without one is upkeep.
+
+Priority ranks work inside a repo; the project's multiple says which work gets the owner's time, across repos. Neither adjusts the other.
 
 ## Phase Markers
 

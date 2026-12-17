@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+- `git-workflow/wip-files.md`, `git-workflow/issue-files.md`: a WIP or issue file names its project, `## Project: <key>` from the owner's project tree, in place of `## Bet:`. A project may carry a payoff (a bet), and its children inherit it; the repo suggests a project, but the line wins (chief-of-staff decision `0006`)
+
 ### Added
 - `assembly-line/a-line-is-for-work-that-can-wait-for-a-person.md`: the test for whether work belongs on a line at all. A line is for work where one workpiece can stop and wait for a person, for a reason particular to it; everything else is transport and belongs in the system of record as a background job. Not "does a station call a model". How to apply it per stage (name the conclusion, ask whether failures correlate, ask who must act, count the volume), and the warning that a branch with no traffic is not a decision. From the review of the four warranty lines, 2026-12-17: nine of ten stations concluded nothing, every bin was mechanical, and one outage made 38,989 failure folders carrying a single fact
 - `architecture/nextjs-session-cookie-is-a-hint-not-proof.md`: how an app checks a session. The cookie is a hint; when the server finds no session, the app deletes every session cookie on the parent domain and goes to `/login` once; nothing redirects away from `/login` on cookie presence alone; a 401 from the auth service means signed out (redirect, never throw); a renew helper never marks a null session as renewed. From the sign-in loop of 2026-12-15/16, after the rotation of the consoles' auth secret. The issue on which routes need a session links it and stays open for the rest
