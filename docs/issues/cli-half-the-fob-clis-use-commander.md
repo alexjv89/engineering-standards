@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P4: no CLI is broken; a new CLI's author gets contradicting examples
-## Bet: none
+## Project: company
 ## App: engineering-standards (`cli/`) and `finopsbricks/cli/fob-*`
 ## Role: sor-engineer
 

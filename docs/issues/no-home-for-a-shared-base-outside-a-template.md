@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P3: the copies drift (one already has), and every session reads them; no user is affected
-## Bet: none
+## Project: company
 ## App: engineering-standards (a rule) and the repo pairs below
 ## Role: technical-writer
 

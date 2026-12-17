@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P4: the "copy from a sibling" step sends a new CLI's author to a missing path
-## Bet: none
+## Project: company
 ## App: engineering-standards (`cli/`)
 ## Role: technical-writer
 

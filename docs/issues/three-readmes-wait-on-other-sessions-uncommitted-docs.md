@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P4: each README still works; it holds copies that can drift
-## Bet: none
+## Project: company
 ## App: orchestrator.assemblyline.sh, assemblyline.sh, internalops.ai
 ## Role: standards-engineer
 

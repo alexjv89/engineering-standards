@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P3: versions run from v0.9.1 to v0.17.0, and npm ci pulls two git sources
-## Bet: none
+## Project: company
 ## App: engineering-standards (a new rule) and every app
 ## Role: sor-engineer
 

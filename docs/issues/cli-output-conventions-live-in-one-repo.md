@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P3: two answers, no standard
-## Bet: none
+## Project: company
 ## App: engineering-standards
 ## Role: technical-writer
 

@@ -2,7 +2,7 @@
 
 ## Status: OPEN
 ## Priority: P3: a new page is public by default in most apps and private in two; a security default that differs per app
-## Bet: none
+## Project: company
 ## App: engineering-standards (a new rule) and the apps' `src/middleware.js`
 ## Role: sor-engineer
 
