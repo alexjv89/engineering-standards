@@ -100,10 +100,11 @@ The line after the priority names the project the WIP serves, as a key from the 
 ```
 
 - **Name the most fitting project,** usually the most specific one. Work on a parent project is not in the list when the owner picks one of its children for the week.
+- **Pick from the repo's usual projects.** The owner's list of repos may name the projects that a repo's WIPs usually serve. Pick one of them, unless you are told to use another project.
 - **The repo suggests a project, but the WIP's line wins.** A WIP in an app's repo can serve a client's project.
 - **A WIP serves one project.**
 
-Priority ranks work inside a repo; the project's multiple says which work gets the owner's time, across repos. Neither adjusts the other.
+Priority ranks work inside a repo; the project's multiple says which work gets the owner's time, across repos. Neither adjusts the other. An owner can multiply the two into one score to rank work across projects.
 
 ## Phase Markers
 

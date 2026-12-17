@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- `git-workflow/wip-files.md`: pick the project from the repo's usual projects when the owner lists them; an owner can multiply the priority and the project's multiple into one score
 - `git-workflow/wip-files.md`, `git-workflow/issue-files.md`: a WIP or issue file names its project, `## Project: <key>` from the owner's project tree, in place of `## Bet:`. A project may carry a payoff (a bet), and its children inherit it; the repo suggests a project, but the line wins (chief-of-staff decision `0006`)
 
 ### Added
