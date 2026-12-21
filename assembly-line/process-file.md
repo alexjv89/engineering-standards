@@ -14,6 +14,9 @@ definitions on the Orchestrator and the factory code.
   factory repo that holds a line of the process.
 - **A change to a station updates the process file in the same commit.** A new bin, question or
   system call that is not in the file makes each view wrong.
+- **The Orchestrator stores the file.** Send each change with `al-orc processes push <file>`
+  (al-orc 0.14.0 or later). The Orchestrator refuses a file that fails its
+  [checks](#what-the-orchestrator-checks).
 
 ## An Example
 
@@ -114,7 +117,7 @@ lines:
 | `process` | The name of the process, in the words of its business users |
 | `client` | The client that the process runs for |
 | `profile` | The `al-orc` profile of the org where the lines run |
-| `tags` | The tags of the process. The involvement view shows them |
+| `tags` | The tags of the process. The involvement view shows them. Its footnote names each line on the Orchestrator that has one of these tags and is not in the file |
 | `factories` | The paths of the factory repos that hold the lines. The code check reads them |
 | `systems` | Each outside system that a step uses, by its key |
 | `records` | Each kind of record that the process changes, by its key |
@@ -166,10 +169,14 @@ of steps, in order. Each step has one kind:
 
 - **The first answer is the main path.** Put the answer that most work takes first, even when it
   is "no".
+- **Quote each `if`:** `if: "yes"`. PyYAML reads an unquoted `yes` as true. The Orchestrator
+  refuses an `if` that is not text, such as an unquoted `true`.
 - **A path ends in a `bin`,** or at its last step when the station writes no output bin.
-- **`failed` needs no output of that name.** The check does not look for it in the station's
-  outputs.
-- **An `ask` may have verbs** when the question itself reads a system, such as `looks_up`.
+- **`failed` is a bin of every station.** It needs no output of that name. The checks accept it
+  in a `bin`, in an `after` key and in the key of a verb.
+- **An `ask` may have verbs** when the question itself reads a system, such as `looks_up`. An
+  `ask` cannot change a record: the Orchestrator ignores `sets` and `creates` on an `ask`, with a
+  warning. Put them on a `do`.
 - **A step may have a `note`:** a short text that the view shows in the box of the step.
 
 ## Verbs
@@ -215,34 +222,61 @@ its value.
 | Entry | Means |
 |---|---|
 | `{person: <key>, do: <text>}` | A person from `people` does a step. It may have verbs, a `note` and `back_to: <STATION>`, the station that the work returns to |
-| `{by: <key>, do: <text>}` | An actor from `actors` does a step. It may have verbs |
+| `{by: <key>, do: <text>}` | An actor from `actors` does a step. The view shows the actor's label from `actors`. It may have verbs |
 | `{line: <CODE>}` | The work continues in another line of the file |
 
 The entries of one bin are in order: the second entry happens after the first.
 
 ## Templates
 
-`{key}` in the text of a `do`, an `ask` or a verb is replaced by the value of that key in the
-station's config. A dotted key reads a nested value (`{email.to}`). A list value is written with
-commas. The text of an `after` step, a `note` and an answer's `if` is not filled: do not put a
-template in them.
+`{key}` in a text is replaced by the value of that key in the station's config. The texts that
+take a template are a `do`, an `ask`, the text of a verb, a `note`, an answer's `if` and an
+`after` step. An `after` step reads the config of the bin's station.
 
-## What the Checks Find
+- **A dotted key reads a nested value** (`{email.to}`). A list value is written with commas.
+- **A switch reads the `if` as the file writes it,** not the filled text. The view shows the
+  filled text.
+- **A key that is not in the config is a warning.** The view shows the text with `{key}` in it.
 
-The program that draws the views prints a finding for each of these:
+## What the Orchestrator Checks
 
-- a line in the file that is not on the Orchestrator;
-- a station or a bin that the file and the Orchestrator do not agree on, in both directions;
-- an output bin of a station that no path in the file reaches;
-- an `after` bin that no path reaches;
+`al-orc processes push` sends the file to the Orchestrator. The Orchestrator checks it against
+the lines and the stations of the org. An error refuses the file. A warning comes back with a
+file that the Orchestrator stores.
+
+**Errors:**
+
+- the file is not valid YAML, or its shape is wrong: for example, a step with more than one of
+  `do`, `ask` and `bin`, a step after a `bin` or an `ask`, or an `if` that is not text;
+- a line that is not in the org, also in `{line: <CODE>}` in `after`;
+- a station that is not in the org, or that is on another line;
+- a bin that the file names and its station does not define as an output, in a `bin`, an
+  `after` key or the key of a verb. `failed` is the exception. A station that declares no outputs
+  on the Orchestrator fails here: declare its outputs first;
 - a system, a record or a state that the file does not define;
+- a `person` or `by` key that is not in `people` or `actors`;
+- a `back_to` station that is not in the org;
+- an `after` bin that no path reaches.
+
+**Warnings:**
+
+- a station of a line in the file that the file does not name;
+- an output bin of a station that no path in the file reaches;
 - a switch or a template key that is not in the station's config;
+- `sets` or `creates` on an `ask`.
+
+## What the Program That Draws the Views Checks
+
+The Orchestrator does not hold the factory code. The program that draws the views reads the
+factory repos in `factories`, and prints a finding for each of these:
+
 - a system that the code calls and the file does not name, or the other way round. `takes`,
   `looks_up` and `asks` count as reads; `writes`, `sets` and `creates` count as writes. The read
   of the record that a station's work arrives in is implied;
 - a line-in-action view where two boxes overlap, or where an arrow crosses a box.
 
-A file is correct when the checks find nothing, or when each finding is a known limit below.
+A file is correct when the Orchestrator stores it with no warning and the program finds nothing,
+or when each warning and each finding is a known limit below.
 
 ## Known Limits
 
@@ -253,8 +287,6 @@ A file is correct when the checks find nothing, or when each finding is a known 
 4. The record view draws one shortcut for each kind of record. It reports each other shortcut.
 5. The line-in-action view draws the first answer to the right, the second below and each other
    answer above. A question with four answers or more draws two answers in one place.
-6. No check reads the keys of `person` and `by`. A `person` key that is not in `people` stops the
-   program.
 
 ## Why
 
@@ -262,13 +294,14 @@ A file is correct when the checks find nothing, or when each finding is a known 
   the work in a bin. The file holds these, and nothing that the Orchestrator already holds.
 - **One file for each process** keeps how lines connect out of the line definitions. A line gets
   no field for the line before it or after it.
-- **The checks keep the file true.** A file that disagrees with the stations shows as a finding,
-  not as a wrong view.
+- **The checks keep the file true.** The Orchestrator refuses a file that disagrees with the
+  stations, so a wrong file does not become a wrong view.
 
 ## Check
 
 - `ls processes/` in the factory repo shows a file for each process whose first line runs there.
 - Each commit that changes a station also changes the file, or the file needs no change.
+- `al-orc processes push <file>` stores the file with no warning, or each warning is a known limit.
 - The program that draws the views prints no finding, or each finding is a known limit.
 - The file names no line, station or bin that the Orchestrator does not have.
 

@@ -36,7 +36,7 @@ The lines are in the order of the file. A system has a lane only when a step use
 | The "Inside the factory" lane | A line that takes or looks up another line's bin. When a line takes the bin, the line that writes it "writes its bin `<bin>`" |
 | The "After the lines" column | The steps of people and actors in `after`, as "who: what" |
 | A blue arrow | A handoff: a line takes a record in a state that another line moves it into, or takes another line's bin |
-| The footnote | The lines of the same client on the Orchestrator that the file leaves out |
+| The footnote | The lines on the Orchestrator that share a tag with the file's `tags` and are not in the file |
 
 ## A Record's Life
 
@@ -72,21 +72,25 @@ off on the Orchestrator.
 | Orange box | A station's step (`do`) |
 | White box with a dark border | A person's step |
 | Dashed orange box | A station's step that is switched off today. Its note says "switched off today" |
+| Dimmed answer | An answer of a switch that the work does not take today, with all its steps and bins |
 | Diamond | A question (`ask`) |
-| Dark oval | A step of another actor, such as a sync agent (`by`) |
+| Dark oval | A step of another actor, such as a sync agent (`by`). It shows the actor's label from `actors` |
 | Grey pill | "→ `<CODE>`: `<purpose>`": another line takes the work in this bin |
 | Letter in a circle | The `badge` of each system that the step uses |
 | A note in a box | The step's `note`, or "then it goes back to `<STATION>`" for `back_to` |
 
 **The bins** are nodes in the lane of the station that writes them. The style of a bin says what
-happens to its work:
+happens to its work. The first rule in the table that applies to the bin sets its style:
 
 | Bin | Style | When |
 |---|---|---|
-| Moves on | White | The station's output is a conveyor on the Orchestrator |
-| Waits for a person | Orange | A person's step follows it in `after`, or a verb of a step in the file names the bin |
-| Ends | Grey | Each other bin |
 | Failed | Red | The bin `failed` |
+| Moves on | White | The station's output is a conveyor on the Orchestrator |
+| Waits for a person | Orange | A person's step follows it in `after` |
+| Moves on, to another line | White | Another line takes the work: a step of that line `takes` the bin, or `after` has `{line: <CODE>}` for the bin. A grey pill names the line |
+| Ends | Grey | Each other bin |
+
+A `looks_up` of a bin does not change its style.
 
 **The paths:**
 
@@ -94,6 +98,9 @@ happens to its work:
   second answer goes down. Each other answer goes up.
 - **An answer is the label on its arrow.** At a switch, "(today)" marks the answer that the work
   takes today.
+- **A switch dims what does not happen today.** On a `do`, the step is a dashed orange box, and
+  the steps and the bin after it still happen. On an `ask`, each answer that the work does not
+  take is dimmed, with all its steps and bins.
 - **An arrow between stations is a conveyor** from the Orchestrator. A loop back to an earlier
   station goes over the top.
 
@@ -110,7 +117,8 @@ happens to its work:
 
 - The views were drawn from the file in the last commit of the factory repo.
 - Each box, label and arrow traces to the process file, the Orchestrator or the code.
-- The program that draws the views printed no finding, or each finding is a known limit of the
+- The Orchestrator stored the file with no warning, and the program that draws the views printed
+  no finding. Or each warning and each finding is a known limit of the
   [process file](/assembly-line/process-file.md#known-limits).
 
 ## Related Notes
