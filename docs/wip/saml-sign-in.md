@@ -2,7 +2,7 @@
 
 ## Status: BLOCKED: waits for IT to confirm that Google Workspace can turn on an app for one group, through SAML
 ## Priority: P4: no app has SAML yet; an admin adds each user by hand today
-## Bet: digi-ops-off-the-desktop
+## Project: company
 
 Write an engineering standard for SAML sign-in, so that the IT team controls which staff can open an app. Alex asked
 for SAML and a standard for it on 2026-12-22. The first app is `~/ec2code/ather/ekanban`.
@@ -37,9 +37,9 @@ The note comes after the first build. A standard written before any app runs SAM
 
 ### Phase 3: Write the standard ❌
 - [ ] Draft the note with the `technical-writer`, from the `ekanban` build
-- [ ] Link it from [better-auth in a Single App](/docs/wip/better-auth-in-a-single-app.md)
+- [ ] Link it from [Sign-in Patterns](/docs/wip/sign-in-patterns.md)
 
 ## Related Files
 
 - `~/ec2code/ather/ekanban/docs/issues/ekanban-it-cannot-control-which-ather-staff-open-the-app.md` (Ather laptop)
-- [better-auth in a Single App](/docs/wip/better-auth-in-a-single-app.md)
+- [Sign-in Patterns](/docs/wip/sign-in-patterns.md)
