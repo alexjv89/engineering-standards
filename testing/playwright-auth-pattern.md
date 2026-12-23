@@ -30,6 +30,16 @@ setup('authenticate', async ({ page }) => {
 });
 ```
 
+## Where the Setup Signs In
+
+The setup signs in on the login page of the app's sign-in pattern
+([Sign-in](/architecture/sign-in/readme.md)):
+
+- **Pattern 1, the central auth service:** the login page of the service. The stored state holds
+  the session cookie on the parent domain, so each app of the product gets it.
+- **Pattern 2, sign-in inside the app:** the app's own `/login`. The stored state holds the
+  app's host-only cookie.
+
 ## Login Helper Function
 
 ```javascript
@@ -167,3 +177,4 @@ test-results/
 ## Related Notes
 - [Playwright E2E Structure](/testing/playwright-e2e-structure.md)
 - [Playwright Helpers](/testing/playwright-helpers.md)
+- [Sign-in](/architecture/sign-in/readme.md): the two sign-in patterns

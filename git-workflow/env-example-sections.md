@@ -23,6 +23,11 @@ DB_AUTH=postgresql://localhost:5432/auth_dev
 SENTRY_AUTH_TOKEN=
 ```
 
+The sign-in vars in `Runtime` depend on the app's sign-in pattern. The example shows pattern 1,
+the central auth service: `AUTH_SERVICE_URL`, `INTERNAL_API_SECRET`, and `DB_AUTH` for scripts.
+An app with pattern 2, sign-in inside the app, has `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and
+the vars of its sign-in methods in their place ([Sign-in](/architecture/sign-in/readme.md)).
+
 ## Why Sections Matter
 
 A flat `.env.example` forces developers to guess which vars are needed just to
@@ -40,3 +45,4 @@ required at server start.
 - [Environment File Structure](/git-workflow/environment-file-structure.md)
 - [Environment Variable Loading](/git-workflow/environment-variable-loading.md)
 - [Next.js: Startup Environment Variable Validation](/git-workflow/nextjs-env-validation.md)
+- [Sign-in](/architecture/sign-in/readme.md): the two sign-in patterns

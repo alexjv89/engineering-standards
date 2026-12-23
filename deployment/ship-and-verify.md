@@ -11,7 +11,7 @@ A change is **done** when it is running in production and has been checked there
    - public pages load with no page errors (mobile WebKit + desktop Chromium)
    - assets the change added return `200`
    - for UI changes: the changed page renders in production
-   - for a change to sign-in, sessions, the auth service or its secret: a real signed-in session and a stale cookie both work, on the auth service and on each app that depends on it. A stale cookie on `/login` shows the login form and deletes the cookie: no loop and no 500 ([A Session Cookie Is a Hint, Not Proof](/architecture/nextjs-session-cookie-is-a-hint-not-proof.md))
+   - for a change to sign-in, sessions or the auth secret: a real signed-in session and a stale cookie both work. With the central auth service (pattern 1), check the service and each app that depends on it. With sign-in inside the app (pattern 2), check the app. A stale cookie on `/login` shows the login form and deletes the cookie: no loop and no 500 ([A Session Cookie Is a Hint, Not Proof](/architecture/sign-in/session/nextjs-session-cookie-is-a-hint-not-proof.md))
 
 Report "done" only after step 4. If you stop earlier, say exactly which step you stopped at.
 
@@ -35,4 +35,4 @@ gh run view <run-id> --log-failed            # on failure
 - [Deploy Pipeline](/deployment/deploy-pipeline.md)
 - [CI Pipeline](/deployment/ci-pipeline.md)
 - [EC2 Troubleshooting](/deployment/ec2-troubleshooting.md)
-- [A Session Cookie Is a Hint, Not Proof](/architecture/nextjs-session-cookie-is-a-hint-not-proof.md)
+- [A Session Cookie Is a Hint, Not Proof](/architecture/sign-in/session/nextjs-session-cookie-is-a-hint-not-proof.md)

@@ -2,6 +2,11 @@
 
 Use a single function to authenticate and authorize requests.
 
+This note is about an API key: a caller that is not a person, such as a script or another app. A
+person signs in through one of the two sign-in patterns ([Sign-in](/architecture/sign-in/readme.md)).
+A route that checks an API key is on the proxy's public list, because the session check does not
+apply to it ([Every Route Is Private by Default](/architecture/sign-in/access/private-by-default.md)).
+
 ## Pattern
 
 ```javascript
@@ -101,3 +106,4 @@ if (response) return response;  // Early exit if auth failed
 - [Permission Scopes](/architecture/api/permission-scopes.md)
 - [Error Response Format](/architecture/api/error-response-format.md)
 - [Next.js Route Organization](/architecture/api/nextjs-route-organization.md)
+- [Sign-in](/architecture/sign-in/readme.md): how a person signs in
