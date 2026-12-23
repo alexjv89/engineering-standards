@@ -105,12 +105,12 @@ updates the notes when it goes live.
 
 ## Questions
 
-1. **Is "no passwords" a rule for every app?** `ekanban` has none, and decision 0004 lists Google, the email code and
-   SAML as the methods. But the central auth service signs in with an email and a password, and `warranty-app`
-   asks the same question in its move. The notes say only that `ekanban` has no passwords. (Alex)
-2. **The central auth service keeps its rate limit in memory.** Decision 0004 says that both patterns share the
-   rules for the rate limits, and the note says they live in the database. Is the console in scope of that rule,
-   or does it run one process only? Recorded in the apps issue. (Alex, then sor-engineer)
+1. **Is "no passwords" a rule for every app?** Answered by Alex (2026-12-23): no. Passwords are not banned. Each
+   app chooses its sign-in methods; `ekanban` chose no passwords. The notes keep it as that app's choice, and
+   decision 0004 says so (its item 5 named the methods too narrowly and is corrected).
+2. **The central auth service keeps its rate limit in memory.** Answered by Alex (2026-12-23): the rule applies to
+   the console too. The console moves its limits to the database; the apps issue
+   (`docs/issues/apps-do-not-follow-the-sign-in-notes-yet.md`) tracks it for `sor-engineer`.
 
 ## Related Files
 

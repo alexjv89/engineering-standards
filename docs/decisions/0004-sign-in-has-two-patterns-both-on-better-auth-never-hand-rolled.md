@@ -20,7 +20,8 @@
    external suppliers of one app.
 4. **Both patterns follow the same rules** for the session, the routes, the policies, the rate limits and the
    `Origin` check. Only where the users live, and who owns them, differs.
-5. **The sign-in methods are options in both patterns:** Google, a one-time code by email, SAML later.
+5. **Each app chooses its sign-in methods, in both patterns:** for example an email and a password, Google, a
+   one-time code by email, or SAML later. No method is required or banned.
 
 The patterns exist to give flexibility. This record does not decide that any group of apps must move from one
 pattern to the other.
