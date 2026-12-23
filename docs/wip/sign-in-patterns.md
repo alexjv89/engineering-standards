@@ -1,6 +1,6 @@
 # Sign-in Patterns
 
-## Status: NOT STARTED: the notes are not written yet
+## Status: IN PROGRESS (~70%): Phase 2 is done (the notes are in `architecture/sign-in/`, 2026-12-23). Left: Phase 3, when `warranty-app` moves and when the shared auth library goes live; two questions for Alex
 ## Priority: P2: two apps follow pattern 2 now, and no note says how; a new app can hand-roll sign-in without breaking a rule
 ## Project: company
 
@@ -50,6 +50,25 @@ Rules from `ekanban` that may become notes, or sections of the notes above:
   the Google redirect, and the absolute session limit
 - Transactional email through one template, with a `log` mode that production refuses
 
+### As built (Phase 2)
+
+The folder reached 15 notes, so it has three subfolders of 3 or more notes each
+(`principles/documentation/structure/emergent-structure.md`):
+
+| Place | Notes |
+| --- | --- |
+| `architecture/sign-in/` | `readme.md` (how to choose), `sign-in-uses-better-auth.md`, `central-auth-service.md`, `sign-in-inside-the-app.md`, `sign-in-limits-live-in-the-database.md` |
+| `methods/` | `staff-sign-in-with-google-through-an-internal-client.md`, `external-users-sign-in-with-a-code-by-email.md`, `turn-off-what-the-app-does-not-use.md` (no passwords in `ekanban`, `disabledPaths`), `development-only-sign-in-settings-stop-the-server-in-production.md` (`DEV_STAFF_CODE_SIGN_IN` and `EMAIL_DELIVERY=log`) |
+| `session/` | `nextjs-session-cookie-is-a-hint-not-proof.md` (moved), `the-session-cookie-is-httponly-samesite-lax-and-secure.md`, `remember-me-ends-a-session-at-a-fixed-time.md` |
+| `access/` | `private-by-default.md`, `a-policy-on-each-page.md`, `a-data-scope-comes-from-the-policy.md`, `a-write-must-come-from-a-page-of-the-app.md` |
+
+Changes from the table above: the data scope is a note of its own, not a part of the policy note (two
+ideas: *single idea per note*). The folder readme is `readme.md`, lowercase
+(`principles/documentation/structure/folder-readme.md`). The transactional email is not a note: only one
+app sends one email. The one template is a line in the code-by-email note, and the `log` mode is in the
+development-only note. "No passwords" is not a rule of every app: the central auth service signs in with
+a password (question 1).
+
 Each rule needs one real app behind it (`principles/solve-problems-you-have-seen.md`). Pattern 2 has `ekanban` now.
 Write from `ekanban`, and fix the notes when `warranty-app` moves.
 
@@ -62,17 +81,36 @@ updates the notes when it goes live.
 - [x] Two patterns, both on better-auth, never hand-rolled: decision [0004](/docs/decisions/0004-sign-in-has-two-patterns-both-on-better-auth-never-hand-rolled.md) (Alex, 2026-12-23)
 - [x] Ather apps start with pattern 2; no decision to move them (Alex, 2026-12-23)
 
-### Phase 2: Write the notes ❌
-- [ ] `technical-writer` drafts the folder and the notes, from `ekanban` and `console.finopsbricks.com`
-- [ ] Each note has an Anti-Pattern and a Check section
-- [ ] Move `architecture/nextjs-session-cookie-is-a-hint-not-proof.md` into the folder; fix every link to it
-- [ ] Point `nextjs-env-validation.md`, `env-example-sections.md` and `ship-and-verify.md` at the two patterns
-- [ ] Set [no-standard-for-auth-middleware-routes](/docs/issues/no-standard-for-auth-middleware-routes.md) to its new status
-- [ ] A line in `CHANGELOG.md`
+### Phase 2: Write the notes ✅
+- [x] `technical-writer` drafts the folder and the notes, from `ekanban` and `console.finopsbricks.com` (`c196412`)
+- [x] Each note has an Anti-Pattern and a Check section
+- [x] Move `architecture/nextjs-session-cookie-is-a-hint-not-proof.md` to `architecture/sign-in/session/`; fix every
+  link to it in this repo. Links in other repos still name the old path: see Phase 3
+- [x] Point `nextjs-env-validation.md`, `env-example-sections.md`, `ship-and-verify.md`,
+  `playwright-auth-pattern.md` and `authentication-middleware.md` at the two patterns
+- [x] `no-standard-for-auth-middleware-routes`: RESOLVED by `access/private-by-default.md`, and deleted. The apps
+  that still differ are in [apps-do-not-follow-the-sign-in-notes-yet](/docs/issues/apps-do-not-follow-the-sign-in-notes-yet.md) (`7f20848`)
+- [x] Lines in `CHANGELOG.md`
 
 ### Phase 3: Use ❌
+- [ ] Fix the links to the old path of the session note (`architecture/nextjs-session-cookie-is-a-hint-not-proof.md`)
+  in other repos. They are code comments and docs: `ekanban` (`src/proxy.js`, `src/lib/auth/session-cookies.js`,
+  `tests/auth/everyRouteHasAPolicy.test.js`, `docs/wip/login-and-access-control.md`); on alexs-mbp-16, both consoles
+  (`src/lib/auth/session-cookies.js`, `docs/architecture/core/middleware.md`), `app-template`, `recordings` and
+  `timelog` (`src/components/Navbar/NavbarContainer.jsx` and its test), `timelog/docs/wip/stale-session-cookie-to-login.md`,
+  `ops/devops/docs/issues/apps-send-a-stale-cookie-to-home-not-login.md`, and `va/sor-engineer/docs/` (two notes)
+- [ ] sor-engineer: [apps-do-not-follow-the-sign-in-notes-yet](/docs/issues/apps-do-not-follow-the-sign-in-notes-yet.md)
 - [ ] `warranty-app` follows pattern 2 in its move; fix the notes where the move shows a gap
 - [ ] When the shared auth library goes live: see [Shared Auth Library](/docs/wip/shared-auth-library.md)
+
+## Questions
+
+1. **Is "no passwords" a rule for every app?** `ekanban` has none, and decision 0004 lists Google, the email code and
+   SAML as the methods. But the central auth service signs in with an email and a password, and `warranty-app`
+   asks the same question in its move. The notes say only that `ekanban` has no passwords. (Alex)
+2. **The central auth service keeps its rate limit in memory.** Decision 0004 says that both patterns share the
+   rules for the rate limits, and the note says they live in the database. Is the console in scope of that rule,
+   or does it run one process only? Recorded in the apps issue. (Alex, then sor-engineer)
 
 ## Related Files
 
