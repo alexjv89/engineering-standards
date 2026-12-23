@@ -1,6 +1,6 @@
 # Sign-in Patterns
 
-## Status: IN PROGRESS (~70%): Phase 2 is done (the notes are in `architecture/sign-in/`, 2026-12-23). Left: Phase 3, when `warranty-app` moves and when the shared auth library goes live; two questions for Alex
+## Status: IN PROGRESS (~70%): Phase 2 is done (the notes are in `architecture/sign-in/`, 2026-12-23). Left: Phase 3, when `warranty-app` moves and when the shared auth library goes live, and the old links in other repos
 ## Priority: P2: two apps follow pattern 2 now, and no note says how; a new app can hand-roll sign-in without breaking a rule
 ## Project: company
 
