@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Changed
+- `assembly-line/line-and-station-codes.md`: a line head is named `get_new_<things>` (`get_new_emails`, `get_new_purchase_invoices`); heads side by side add their source. Alex's decision, 2026-12-30; the fleet used seven verbs for its heads
 - `ui/change-product-ui-in-layers.md`: the `## Why` gives the timeless reason; the story of the line page moved to this CHANGELOG. `assembly-line/bin-names-and-descriptions.md`: the opening says one short sentence, as the rules do. `assembly-line/line-and-station-codes.md`: the Check covers the station object and the line name (technical-writer review)
 - `assembly-line/line-and-station-codes.md`: a station's object is a thing in the user's words, not a status of the system of record (`get_new_documents`, not `take_in_received`); a line's name uses the system of record's word for the work ("document extraction"); a new station between two others takes the next free number. From the DR-CT review, 2026-12-30
 - `architecture/nextjs-session-cookie-is-a-hint-not-proof.md` moved to `architecture/sign-in/session/`. The deletion of the cookies on the parent domain and the 401 from the auth service are marked as pattern 1; in pattern 2 the app's proxy deletes its host-only cookies. Links fixed in `deployment/ship-and-verify.md`

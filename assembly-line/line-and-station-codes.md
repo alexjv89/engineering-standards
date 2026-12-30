@@ -19,6 +19,10 @@ place on the line; a station's folder adds what it does.
 - **The object is a thing, in the words of the person who does the work by hand.** Write
   `get_new_documents`, not `take_in_received`: `received` is a status in the system of record,
   and a reader must know that system's statuses to understand the name.
+- **A line head is `get_new_<things>`:** `get_new_documents`, `get_new_emails`,
+  `get_new_purchase_invoices`, `get_new_vendors`. Every line has one, so the same verb tells a
+  reader at once which station feeds the line. Stations side by side at the head add their source:
+  `get_new_hn_postings`, `get_new_yc_postings`.
 - **A line's name says the work in the system of record's own word for it.** The documents app
   tracks `extraction_status` from `received` to `extracted`, so the line that moves documents
   along it is "Citara: document extraction", not "document reading".
@@ -43,6 +47,7 @@ place on the line; a station's folder adds what it does.
   not a status of the system of record.
 - Each line's name uses the system of record's word for the work.
 - `grep -rn "_01_" src tests` finds nothing.
+- Each line head's name starts with `get_new_` (`al-orc stations list`, the station with no `conveyor.from`).
 
 ## Related Notes
 
