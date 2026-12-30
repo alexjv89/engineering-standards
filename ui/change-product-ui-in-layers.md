@@ -21,11 +21,10 @@ next layer from what they still cannot see. Do not design every layer at once.
 
 ## Why
 
-On the line page of 2026-12-30, the owner could not decide on the line's bin names, because the
-page did not show what each bin held. A full redesign in one step would have built on guesses.
-Five rounds of mockups (each a few hours) changed the design four times before any code: bins
-under their station, columns, the end icon, one filtered runs table. The build then needed one
-round of changes, not four.
+The owner cannot judge a conclusion before they can see the facts that it rests on. A full
+redesign in one step depends on guesses about what the owner needs. A layer of facts shows the
+owner what is still missing, and the next layer gives it. A change to a mockup costs less than a
+change to code, so a review before the build saves rounds of code changes.
 
 ## Check
 

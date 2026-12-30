@@ -1,7 +1,7 @@
 # Bin Names and Descriptions
 
 A bin's name is its station's conclusion about each workpiece in it. A bin's description says
-what is in the bin, in one or two short sentences of plain words.
+what is in the bin, in one short sentence of plain words.
 
 The method says that [a bin is named after what was done](https://assemblyline.sh/docs/mental-model/a-bin-is-named-after-what-was-done).
 This note adds the house rules for the name and for the `description` of each entry in a station's
@@ -29,7 +29,7 @@ This note adds the house rules for the name and for the `description` of each en
 - **The description answers one question: "What is in this bin?"** Start with the workpieces
   and say what is true about them, in one short sentence: "Documents with an extractor for their
   type, such as invoices, proformas, and debit and credit notes."
-- **Do not add "go to this bin".** The description is shown on the bin, so it says nothing.
+- **Do not add "go to this bin".** The description is shown on the bin, so the phrase adds nothing.
 - **Do not nest clauses.** "Documents of a type that has an extractor" makes the reader hold
   "documents" through a clause. Write "Documents with an extractor for their type".
 - **Give a few examples with "such as" when the name is not enough.** Put them at the end of the

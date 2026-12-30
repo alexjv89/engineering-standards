@@ -39,7 +39,9 @@ place on the line; a station's folder adds what it does.
 ## Check
 
 - `ls src/stations` matches `al-orc stations list`, code for code.
-- Every folder name after `__` is `verb_object`.
+- Every folder name after `__` is `verb_object`, and its object is a thing in the user's words,
+  not a status of the system of record.
+- Each line's name uses the system of record's word for the work.
 - `grep -rn "_01_" src tests` finds nothing.
 
 ## Related Notes
