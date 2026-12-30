@@ -7,6 +7,7 @@ How UI changes are made and checked. **What the UI looks like and how it behaves
 | You are… | Read |
 |---|---|
 | Making any UI change | [Change Scope](/ui/change-scope.md), [Visual Verification](/ui/visual-verification.md), [Regression Stories](/ui/regression-stories.md) |
+| Redesigning a product page | [Change Product UI in Layers](/ui/change-product-ui-in-layers.md) |
 | Touching page layout, scrolling, the app shell, viewport or safe areas, page headers, or tables on phones | design-standards [Responsive](https://design.echoalex.com/foundations/responsive) |
 | Picking a colour, or making a component work in dark mode | design-standards [Colour is a distance from the surface](https://design.echoalex.com/primitives/colour-is-a-distance-from-the-surface) |
 | Changing a landing page (design or content) | [Landing Page Versions](/ui/landing-page-versions.md) |

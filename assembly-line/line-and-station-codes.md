@@ -16,6 +16,14 @@ place on the line; a station's folder adds what it does.
 
 - The name after `__` is a verb and its object, in snake_case: what the station does to one
   workpiece. It's the station's `name` on the Orchestrator too.
+- **The object is a thing, in the words of the person who does the work by hand.** Write
+  `get_new_documents`, not `take_in_received`: `received` is a status in the system of record,
+  and a reader must know that system's statuses to understand the name.
+- **A line's name says the work in the system of record's own word for it.** The documents app
+  tracks `extraction_status` from `received` to `extracted`, so the line that moves documents
+  along it is "Citara: document extraction", not "document reading".
+- **A new station between two others gets the next free number.** Numbers stay stable, so a
+  split station added after DR-CT2 is DR-CT3, even when it sits between DR-CT1 and DR-CT2.
 - A retired station's number isn't reused. The gap stays (`VM0`, `VM2`).
 - A log tag, test name or file name uses the station code (`[DP-CT3]`, `dp3-check.test.js`), not
   the retired `<CODE>_01_<name>` step form.
