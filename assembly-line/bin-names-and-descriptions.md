@@ -26,14 +26,15 @@ This note adds the house rules for the name and for the `description` of each en
 
 ## Descriptions
 
-- **The description answers one question: "What is in this bin?"** Write one or two short
-  sentences. First say what is true about the workpieces. Then, if it helps, say that they go to
-  this bin.
-- **Do not write it as one long noun phrase.** "Documents of a type that has an extractor" makes
-  the reader hold "documents" through a nested clause. Write "These document types have an
-  extractor: … Documents of these types go to this bin."
-- **Give examples when the name is not enough.** When the set is fixed in code and short, list
-  all of it. When the set is open, write "such as".
+- **The description answers one question: "What is in this bin?"** Start with the workpieces
+  and say what is true about them, in one short sentence: "Documents with an extractor for their
+  type, such as invoices, proformas, and debit and credit notes."
+- **Do not add "go to this bin".** The description is shown on the bin, so it says nothing.
+- **Do not nest clauses.** "Documents of a type that has an extractor" makes the reader hold
+  "documents" through a clause. Write "Documents with an extractor for their type".
+- **Give a few examples with "such as" when the name is not enough.** Put them at the end of the
+  sentence, so that a clause after them cannot attach to the last example. Do not list a full set
+  from code: "such as" stays true when the code adds a member.
 - **Do not say where the work goes or that it ends.** The line page draws an arrow to the station
   that takes the work, and an end icon on an end bin. The [line note](/assembly-line/a-note-per-line.md)
   says who reads each bin.
@@ -43,16 +44,16 @@ This note adds the house rules for the name and for the `description` of each en
   page does not need them, and they go stale.
 - **Follow [Simplified Technical English](/principles/documentation/voice/simplified-technical-english.md):**
   25 words or fewer in a sentence, present tense, no contractions, no phrasal verbs.
-- **A description that copies a list from code changes in the same commit as that code.** For
-  example, a new extractor changes the descriptions of the bins that list the types with and
-  without an extractor. The line note names the code that the list comes from.
+- **A description whose examples come from code changes in the same commit when an example stops
+  being true.** For example, a document type that loses its extractor leaves the examples of
+  `extractable`. The line note names the code that the examples come from.
 
 ## Examples
 
 | Station's conclusion | Name | Description |
 |---|---|---|
-| The document type has an extractor | `extractable` | These document types have an extractor: invoices, proformas, debit and credit notes, purchase orders, GST certificates and receipts. Documents of these types go to this bin. |
-| The document type has no extractor | `no_extractor` | These document types do not have an extractor: quotations, payment advices, statements, reports, contracts and documents that fit no other type. Documents of these types go to this bin. |
+| The document type has an extractor | `extractable` | Documents with an extractor for their type, such as invoices, proformas, and debit and credit notes. |
+| The document type has no extractor | `no_extractor` | Documents with no extractor for their type, such as quotations, statements and reports. |
 | The file is not a finance document | `not_a_document` | Files that are not finance documents, such as banners, photos and signatures. |
 | The station cannot open the file | `unreadable` | Files in a format that the station cannot open, such as xlsx, zip or a locked PDF. |
 | One outcome: fields extracted | `output` | Documents whose fields were extracted and written to the documents app. |
@@ -80,9 +81,9 @@ This note adds the house rules for the name and for the `description` of each en
   words?
 - `al-orc stations list --json` for the line: no description names a station code, a file, a
   config key or a folder path, and none has a contraction.
-- Is each description one or two short sentences, with no sentence over 25 words?
+- Is each description one short sentence that starts with the workpieces, with no nested clause and no "go to this bin"?
 - Is any name used with two meanings, or any conclusion given two names, in the org's lines?
-- For each description that lists types or values from code: does the list match the code?
+- For each description whose examples come from code: is each example still true?
 
 ## Related Notes
 
